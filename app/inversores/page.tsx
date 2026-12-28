@@ -291,18 +291,18 @@ export default async function InversoresPage() {
                     Reservas certificadas bajo NI 51-101 (norma canadiense), contratos de suministro energético en USD y moneda local indexada, y un equipo con más de 20 años de experiencia en el upstream.
                   </p>
                   <p className="inv-valor-heading">Producción base diversificada</p>
-                  <p>Mix balanceado de gas natural, crudo y NGL en cinco bloques y tres cuencas.</p>
+                  <p>Mix balanceado de petróleo, gas natural, y NGL en cinco bloques y tres cuencas.</p>
                   <p className="inv-valor-heading">Pipeline de crecimiento</p>
-                  <p>Plan de 12 pozos para 2026–2027 enfocados en gas y crudo de bajo punto de equilibrio.</p>
+                  <p>Plan de 12 pozos para 2026–2027 enfocados en petróleo de bajo punto de equilibrio y gas.</p>
                 </div>
                 <div className="lang-en" aria-hidden={lang !== 'en'}>
                   <p>
                     Reserves certified under NI 51-101 (a Canadian regulation), energy supply contracts in USD and indexed local currency, and a team with 20+ years of upstream experience.
                   </p>
                   <p className="inv-valor-heading">Diversified base production</p>
-                  <p>A balanced mix of natural gas, crude and NGLs across five blocks and three basins.</p>
+                  <p>A balanced mix of oil, natural gas, and NGLs across five blocks and three basins.</p>
                   <p className="inv-valor-heading">Growth pipeline</p>
-                  <p>A 12-well plan for 2026–2027 focused on low-breakeven gas and crude.</p>
+                  <p>A 12-well plan for 2026–2027 focused on low-breakeven oil and gas.</p>
                 </div>
               </div>
               <div className="inv-ctas">

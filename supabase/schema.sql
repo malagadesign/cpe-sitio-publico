@@ -317,16 +317,16 @@ INSERT INTO operations_blocks (slug, orden, commodity, eyebrow, titulo, lede_es,
   'chanares', 2, 'oil',
   '02 · Cuenca Cuyana',
   'Chañares Herrados',
-  'Concesión productiva en el centro de Mendoza, con crudo mediano (31.94° API). Crown Point participa con el 50% del working interest; el operador es Tango Energy Argentina S.A.',
-  'Producing oil concession located in the Cuyana Basin, Mendoza Province, medium crude (31.94° API). Crown Point holds a 50% working interest; operator is Tango Energy Argentina S.A. Net 10.5 km² (2.520 net acres).',
+  'Concesión productiva en el centro de Mendoza, con petróleo mediano (31.94° API). Crown Point participa con el 50% del working interest; el operador es Tango Energy Argentina S.A.',
+  'Producing oil concession located in the Cuyana Basin, Mendoza Province, medium oil (31.94° API). Crown Point holds a 50% working interest; operator is Tango Energy Argentina S.A. Net 10.5 km² (2.520 net acres).',
   'Crudo mediano', 'Medium crude',
-  '["Medium crude · Crudo mediano", "50% WI", "JV · Tango Energy Argentina", "Mendoza / Cuyana"]',
+  '["Medium oil · Petróleo mediano", "50% WI", "Petróleo", "Joint Venture · Tango Energy Argentina", "Mendoza / Cuyana"]',
   ARRAY[
-    'Crown Point participa con el 50% del working interest en este bloque ubicado en la Cuenca Cuyana, provincia de Mendoza. El operador es Tango Energy Argentina S.A. El bloque produce crudo mediano de 31.94° API con infraestructura conectada al oleoducto Allanito–Luján de Cuyo.',
+    'Crown Point participa con el 50% del working interest en este bloque ubicado en la Cuenca Cuyana, provincia de Mendoza. El operador es Tango Energy Argentina S.A. El bloque produce petróleo mediano de 31.94° API con infraestructura conectada al oleoducto Allanito–Luján de Cuyo.',
     'Producción 1Q 2026: 415 bbl/d de petróleo. El programa de workover 2026 contempla la intervención de pozos productores con un objetivo de incremento de producción.'
   ],
   ARRAY[
-    'Crown Point holds a 50% working interest in this block located in the Cuyana Basin, Mendoza province. Operator is Tango Energy Argentina S.A. The block produces 31.94° API medium crude with infrastructure connected to the Allanito–Luján de Cuyo pipeline.',
+    'Crown Point holds a 50% working interest in this block located in the Cuyana Basin, Mendoza province. Operator is Tango Energy Argentina S.A. The block produces 31.94° API medium oil with infrastructure connected to the Allanito–Luján de Cuyo pipeline.',
     'Q1 2026 production: 415 bbl/d of oil. The 2026 workover program targets well interventions for production uplift.'
   ],
   '[{"label_es":"Participación WI","label_en":"Working interest","val":"50%"},{"label_es":"Operador","label_en":"Operator","val":"Tango Energy Argentina S.A."},{"label_es":"Calidad de crudo","label_en":"Crude quality","val":"31.94° API"},{"label_es":"Superficie","label_en":"Acreage","val":"2.520 acres · 10.5 km²"},{"label_es":"Provincia","label_en":"Province","val":"Mendoza / Cuyana"}]',
@@ -358,7 +358,7 @@ INSERT INTO operations_blocks (slug, orden, commodity, eyebrow, titulo, lede_es,
   'Tres concesiones contiguas en el flanco norte de la Cuenca del Golfo San Jorge, provincia de Chubut. Crown Point opera con el 95% del working interest. El bloque productivo más grande de la compañía.',
   'Three contiguous concessions on the northern flank of the San Jorge Gulf Basin, Chubut province. Crown Point operates with a 95% working interest. The company''s largest producing block.',
   'Producción consolidada', 'Consolidated production',
-  '["95 % WI", "Operador / Operator", "Crudo & Gas / Oil & Gas"]',
+  '["95 % WI", "Operador / Operator", "Petróleo & Gas / Oil & Gas"]',
   ARRAY[
     'Tres concesiones operadas por Crown Point Energía S.A. con el 95% del working interest: El Tordillo, La Tapera y Puesto Quiroga, en la provincia de Chubut, flanco norte de la Cuenca del Golfo San Jorge. Área total de 430 km² netos.',
     'Producción 1Q 2026: 4.164 bbl/d de petróleo y 3.451 Mcf/d de gas natural (4.739 boe/d totales). Cuenta con 264 pozos activos y 88 pozos inyectores. La concesión vence el 14/11/2027 con extensión acordada por 20 años (hasta noviembre de 2047).'
@@ -377,7 +377,7 @@ INSERT INTO operations_blocks (slug, orden, commodity, eyebrow, titulo, lede_es,
   'Concesión de explotación operada al 100% en la Cuenca del Golfo San Jorge, provincia de Santa Cruz. Crown Point busca aumentar la producción mediante perforaciones, workovers y optimización de instalaciones.',
   '100%-operated exploitation concession in the San Jorge Basin, Santa Cruz province. Crown Point targets production growth through drilling, workovers and facilities optimisation.',
   'Activo de crecimiento', 'Growth asset',
-  '["100% WI", "Operador / Operator", "Crudo pesado / Heavy crude"]',
+  '["100% WI", "Operador / Operator", "Petróleo pesado / Heavy oil"]',
   ARRAY[
     'Crown Point tiene una participación operada del 100% en la Concesión de Explotación Piedra Clavada Koluel Kaike, que representa un total de 71.660 acres netos en la Cuenca del Golfo San Jorge. La estrategia de Crown Point es aumentar la producción a través de perforaciones y workovers de pozos, y optimización de instalaciones.',
     'El crudo se entrega a compradores locales conectados a la infraestructura de la Cuenca del Golfo San Jorge en la provincia de Santa Cruz. Producción 1Q 2026: 2.568 bbl/d de petróleo.'
@@ -609,8 +609,8 @@ INSERT INTO cms_fields (key, value_es, value_en) VALUES
                             'Crown Point Energy Inc. is a public company incorporated in Alberta, Canada and listed on the TSX Venture Exchange (TSXV) under the symbol "CWV". Crown Point operates in Argentina through its wholly owned subsidiary Crown Point Energía S.A. headquartered in Buenos Aires.'),
   -- Operaciones
   ('page.operaciones.h1',   'Once concesiones.<br/>Cuatro cuencas.<br/>Un país.',            'Eleven concessions.<br/>Four basins.<br/>One country.'),
-  ('page.operaciones.lede', 'Una cartera diversificada de áreas productivas y exploratorias, distribuidas estratégicamente entre el centro y el sur de Argentina.',
-                             'A diversified portfolio of producing assets with development and exploration upside, strategically distributed across central and southern Argentina.'),
+  ('page.operaciones.lede', 'Explotaciones y exploraciones de petróleo liviano y gas natural en áreas estratégicas de la región centro y sur de Argentina.',
+                             'Light oil and natural gas production and exploration in strategic areas of central and southern Argentina.'),
   -- Acerca de
   ('page.acerca.h1',   'Producción real,<br/>base sólida,<br/>visión de largo plazo.',  'Real production,<br/>solid foundation,<br/>long-term vision.'),
   ('page.acerca.lede', 'Crown Point Energía S.A. opera en el mercado argentino con casa matriz internacional. Dedicada al petróleo y gas con sede en Buenos Aires, genera flujo de caja de su propia producción y mantiene una cartera de oportunidades en las cuencas Austral, Neuquina y Cuyana. La empresa holding Crown Point Energy Inc. cotiza en TSXV: CWV.',

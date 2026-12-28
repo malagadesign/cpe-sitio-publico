@@ -18,10 +18,12 @@ export function productionMixLabel(lang: 'es' | 'en'): string {
     : `${oilPct}% oil · ${gasPct}% gas`
 }
 
-/** Mix KPI: gas primero, luego petróleo (ej. 16/84). */
-export function productionMixRatio(): string {
+/** Mix KPI en el mismo orden que productionMixLabel: petróleo / gas. */
+export function productionMixRatio(cmsValue?: string): string {
   const { oilPct, gasPct } = PRODUCTION_1Q2026
-  return `${gasPct}/${oilPct}`
+  // El CMS anterior guardaba la proporción del trimestre en orden gas/petróleo.
+  const ratio = cmsValue?.replace(/\s/g, '')
+  return ratio && ratio !== `${gasPct}/${oilPct}` ? ratio : `${oilPct}/${gasPct}`
 }
 
 /** Punto de miles y unidades de producción en minúscula. */

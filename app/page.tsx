@@ -22,8 +22,10 @@ export default async function HomePage() {
   const heroImg = f['hero.home.img'] || '/home/hero.png'
   const heroTitleEs = f['hero.title.es'] || ''
   const heroTitleEn = f['hero.title.en'] || ''
-  const heroLedeEs = f['hero.lede.es'] || ''
-  const heroLedeEn = f['hero.lede.en'] || ''
+  const heroLedeEs = f['hero.lede.es']?.replace('Producimos gas y petróleo', 'Producimos petróleo y gas') ||
+    'Producimos petróleo y gas en tres de las cuencas más importantes de la Argentina con una gestión pensada para el largo plazo.'
+  const heroLedeEn = f['hero.lede.en']?.replace('We produce gas and oil', 'We produce oil and gas') ||
+    "We produce oil and gas in three of Argentina's most important basins with a long-term management approach."
 
   const stats = [
     { val: f['stats.anios'] || '20+', es: 'años en upstream arg.', en: 'yrs Argentine upstream' },
@@ -65,20 +67,8 @@ export default async function HomePage() {
                 )}
             </h1>
             <p className="hero-lede">
-              {heroLedeEs
-                ? <span className="lang-es" aria-hidden={lang !== 'es'}>{heroLedeEs}</span>
-                : (
-                  <span className="lang-es" aria-hidden={lang !== 'es'}>
-                    Producimos gas y petróleo en tres de las cuencas más importantes de la Argentina con una gestión pensada para el largo plazo.
-                  </span>
-                )}
-              {heroLedeEn
-                ? <span className="lang-en" aria-hidden={lang !== 'en'}>{heroLedeEn}</span>
-                : (
-                  <span className="lang-en" aria-hidden={lang !== 'en'}>
-                    We produce gas and oil in three of Argentina&apos;s most important basins with a long-term management approach.
-                  </span>
-                )}
+              <span className="lang-es" aria-hidden={lang !== 'es'}>{heroLedeEs}</span>
+              <span className="lang-en" aria-hidden={lang !== 'en'}>{heroLedeEn}</span>
             </p>
             <div className="hero-cta">
               <Link className="btn btn-primary btn-hero-cta" href="#mapa">

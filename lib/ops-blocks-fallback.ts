@@ -13,7 +13,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     lede_en: "The company's largest producing block. Operates with a 95% working interest.",
     card_title_es: 'Producción consolidada',
     card_title_en: 'Consolidated production',
-    chips: ['95 % WI', 'Operador', 'Crudo & Gas'],
+    chips: ['95 % WI', 'Operador', 'Petróleo & Gas'],
     body_es: [
       'Tres concesiones operadas por Crown Point Energía S.A.: El Tordillo, La Tapera y Puesto Quiroga, en la provincia de Chubut, flanco norte de la Cuenca del Golfo San Jorge. Área total de 430 km² netos.',
       'Producción 1Q 2026: 4.164 bbl/d de petróleo y 3.451 Mcf/d de gas natural (4.739 boe/d totales). Cuenta con 264 pozos activos y 88 pozos inyectores. La concesión vence el 14/11/2027 con extensión acordada por 20 años (hasta noviembre de 2047).',
@@ -47,7 +47,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
       '100%-operated exploitation concession in the San Jorge Basin, Santa Cruz province. Crown Point aims to grow production through drilling, workovers and facilities optimisation.',
     card_title_es: 'Activo de crecimiento',
     card_title_en: 'Growth asset',
-    chips: ['100% Operador', 'Crudo pesado'],
+    chips: ['100% Operador', 'Petróleo pesado'],
     body_es: [
       'Crown Point Energía tiene una participación operada en la Concesión de Explotación Piedra Clavada Koluel Kaike, que representa un total de 71.660 acres netos en la Cuenca del Golfo San Jorge. La estrategia de Crown Point Energía es aumentar la producción a través de perforaciones y workovers de pozos, y optimización de instalaciones.',
       'Producción 1Q 2026: 2.568 bbl/d de petróleo. El bloque cuenta con 403 pozos productores activos y 143 pozos inyectores.',
@@ -75,18 +75,18 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     eyebrow: '03 · Cuenca Cuyana',
     titulo: 'Chañares Herrados / PPCO',
     lede_es:
-      'Dos concesiones productivas contiguas en el centro de Mendoza — Chañares Herrados (crudo mediano, 31.94° API) y Puesto Pozo Cercado Oriental (crudo liviano, 33.7° API). Crown Point Energía participa con el 50% del working interest en ambas; el operador es Tango Energy Argentina S.A.',
+      'Dos concesiones productivas contiguas en el centro de Mendoza — Chañares Herrados (petróleo mediano, 31.94° API) y Puesto Pozo Cercado Oriental (crudo liviano, 33.7° API). Crown Point Energía participa con el 50% del working interest en ambas; el operador es Tango Energy Argentina S.A.',
     lede_en:
-      'Two contiguous producing concessions in central Mendoza — Chañares Herrados (medium crude, 31.94° API) and Puesto Pozo Cercado Oriental (light crude, 33.7° API). Crown Point holds a 50% working interest in both; operator is Tango Energy Argentina S.A.',
+      'Two contiguous producing concessions in central Mendoza — Chañares Herrados (medium oil, 31.94° API) and Puesto Pozo Cercado Oriental (light crude, 33.7° API). Crown Point holds a 50% working interest in both; operator is Tango Energy Argentina S.A.',
     card_title_es: 'Producción consolidada',
     card_title_en: 'Consolidated production',
-    chips: ['2 concesiones', '50% WI', 'JV · Tango Energy Argentina'],
+    chips: ['2 concesiones', '50% WI', 'Petróleo', 'Joint Venture · Tango Energy Argentina'],
     body_es: [
-      'Crown Point Energía participa del working interest en este bloque ubicado en la Cuenca Cuyana, provincia de Mendoza. El operador es Tango Energy Argentina S.A. El bloque produce crudo mediano de 31.94° API con infraestructura conectada al oleoducto Allanito–Luján de Cuyo.',
+      'Crown Point Energía participa del working interest en este bloque ubicado en la Cuenca Cuyana, provincia de Mendoza. El operador es Tango Energy Argentina S.A. El bloque produce petróleo mediano de 31.94° API con infraestructura conectada al oleoducto Allanito–Luján de Cuyo.',
       'Producción 1Q 2026: 482 bbl/d de petróleo. El programa de workover 2026 contempla la intervención de pozos productores con un objetivo de incremento de producción.',
     ],
     body_en: [
-      'Crown Point holds working interest in this Cuyana Basin block in Mendoza province. Operator is Tango Energy Argentina S.A. The block produces 31.94° API medium crude with infrastructure tied into the Allanito–Luján de Cuyo pipeline.',
+      'Crown Point holds working interest in this Cuyana Basin block in Mendoza province. Operator is Tango Energy Argentina S.A. The block produces 31.94° API medium oil with infrastructure tied into the Allanito–Luján de Cuyo pipeline.',
       'Q1 2026 production: 482 bbl/d of oil. The 2026 workover program targets producer wells to lift output.',
     ],
     stats: [

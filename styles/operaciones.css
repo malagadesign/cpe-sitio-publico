@@ -243,8 +243,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 37px;
-  padding: 0 18px;
+  min-height: 37px;
+  max-width: 100%;
+  padding: 6px 18px;
+  text-align: center;
+  text-wrap: balance;
   border-radius: 45px;
   background: #0d1237;
   font-family: var(--font-mono);

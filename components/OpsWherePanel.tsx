@@ -10,6 +10,35 @@ function presentOpsCopy(text: string): string {
   return formatFigures(text)
     .replaceAll('Cuenca San Jorge', 'Cuenca del Golfo San Jorge')
     .replaceAll('95 WI', '95 % WI')
+    .replaceAll('crudo mediano', 'petróleo mediano')
+    .replaceAll('medium crude', 'medium oil')
+}
+
+// Admitir tanto las etiquetas del CMS anterior como las ya actualizadas.
+function fieldChips(slug: string, chips: string[], lang: 'es' | 'en'): string[] {
+  const oil = lang === 'es' ? 'Petróleo' : 'Oil'
+  const labels = chips.map(chip => {
+    const label = chip.trim()
+    if (slug === 'tordillo' && /^(Crudo|Petróleo) & Gas( \/ Oil & Gas)?$/i.test(label)) {
+      return lang === 'es' ? 'Petróleo & Gas' : 'Oil & Gas'
+    }
+    if (slug === 'piedra' && /^(Crudo|Petróleo) pesado( \/ Heavy (crude|oil))?$/i.test(label)) {
+      return lang === 'es' ? 'Petróleo pesado' : 'Heavy oil'
+    }
+    if (slug === 'chanares') {
+      if (/^(Petróleo|Oil)$/i.test(label)) return oil
+      if (/^(Medium (crude|oil) · )?(Crudo|Petróleo) mediano$/i.test(label)) {
+        return lang === 'es' ? 'Petróleo mediano' : 'Medium oil'
+      }
+      return label.replace(/^JV\b/i, 'Joint Venture')
+    }
+    return chip
+  })
+  if (slug === 'chanares' && !labels.includes(oil)) {
+    const joint = labels.findIndex(label => label.startsWith('Joint Venture'))
+    labels.splice(joint < 0 ? labels.length : joint, 0, oil)
+  }
+  return labels
 }
 
 const EXPLORACION = new Set(['cerro'])
@@ -132,7 +161,7 @@ export default function OpsWherePanel({
   )
     .map(s => s.trim())
     .filter(Boolean)
-  const chips = Array.isArray(active?.chips)
+  const rawChips = Array.isArray(active?.chips)
     ? active!.chips
     : typeof active?.chips === 'string'
       ? (() => {
@@ -145,6 +174,7 @@ export default function OpsWherePanel({
       : []
 
   const slug = active?.slug ?? 'tordillo'
+  const chips = fieldChips(slug, Array.isArray(rawChips) ? rawChips : [], lang)
   const cmsPhoto = photosBySlug[slug]?.[0]
   const photoSrc = cmsPhoto?.url || FALLBACK_PHOTOS[slug] || FALLBACK_PHOTOS.tordillo
   const photoAlt =

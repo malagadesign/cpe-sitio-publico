@@ -11,7 +11,7 @@ export const revalidate = 60
 
 export const metadata = {
   title: 'Operaciones | Crown Point Energy',
-  description: 'Ocho concesiones en tres cuencas. Explotación y exploración de gas natural y crudo liviano en Argentina.',
+  description: 'Ocho concesiones en tres cuencas. Explotación y exploración de petróleo liviano y gas natural en Argentina.',
   alternates: { canonical: 'https://crownpointenergy.com/operaciones' },
 }
 
@@ -28,6 +28,16 @@ export default async function OperacionesPage() {
   const fe = s.fieldsEn
   const lang = await getEffectiveLang(s.lang as 'es' | 'en')
   const heroImg = f['hero.operaciones.img'] || '/operaciones/hero.webp'
+
+  // Dejar que las instalaciones con el texto inicial de Supabase usen la nueva bajada.
+  const ledeEs = f['page.operaciones.lede']?.trim()
+  const ledeEn = fe['page.operaciones.lede']?.trim()
+  const introEs = !ledeEs || ledeEs === 'Una cartera diversificada de áreas productivas y exploratorias, distribuidas estratégicamente entre el centro y el sur de Argentina.'
+    ? 'Explotaciones y exploraciones de petróleo liviano y gas natural en áreas estratégicas de la región centro y sur de Argentina.'
+    : ledeEs.replace('gas natural y crudo liviano', 'petróleo liviano y gas natural')
+  const introEn = !ledeEn || ledeEn === 'A diversified portfolio of producing assets with development and exploration upside, strategically distributed across central and southern Argentina.'
+    ? 'Light oil and natural gas production and exploration in strategic areas of central and southern Argentina.'
+    : ledeEn.replace('Natural gas and light crude', 'Light oil and natural gas')
 
   const kpis = [
     {
@@ -60,11 +70,11 @@ export default async function OperacionesPage() {
     {
       labelEs: 'Mix producción',
       labelEn: 'Production mix',
-      val: f['ops.kpi.mix'] || productionMixRatio(),
-      unitEs: 'gas / petróleo',
-      unitEn: 'gas / oil',
-      metaEs: 'Balance gas/petróleo',
-      metaEn: 'Gas/oil balance',
+      val: productionMixRatio(f['ops.kpi.mix']),
+      unitEs: 'petróleo / gas',
+      unitEn: 'oil / gas',
+      metaEs: 'Balance petróleo/gas',
+      metaEn: 'Oil/gas balance',
     },
   ]
 
@@ -92,14 +102,8 @@ export default async function OperacionesPage() {
             <span className="lang-en" aria-hidden={lang !== 'en'}>Eight concessions across three basins</span>
           </h1>
           <p className="ops-hero-lede">
-            <span className="lang-es" aria-hidden={lang !== 'es'}>
-              {f['page.operaciones.lede'] ||
-                'Explotaciones y exploraciones de gas natural y crudo liviano en áreas estratégicas de la región centro y sur de Argentina.'}
-            </span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>
-              {fe['page.operaciones.lede'] ||
-                'Natural gas and light crude production and exploration in strategic areas of central and southern Argentina.'}
-            </span>
+            <span className="lang-es" aria-hidden={lang !== 'es'}>{introEs}</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>{introEn}</span>
           </p>
         </div>
       </section>
