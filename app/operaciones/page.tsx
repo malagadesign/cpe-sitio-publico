@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getCmsState } from '@/lib/cms'
 import { fetchBlockPhotosBySlug, fetchOperationsBlocks, sumWellsFromBlocks } from '@/lib/content-fetch'
-import { OPS_BLOCKS_FALLBACK } from '@/lib/ops-blocks-fallback'
+import { OPS_BLOCKS_FALLBACK, englishBlock } from '@/lib/ops-blocks-fallback'
 import { getEffectiveLang } from '@/lib/lang'
 import { formatNumber } from '@/lib/format'
 import { formatFigures, PRODUCTION_1Q2026, productionMixRatio } from '@/lib/production'
@@ -9,10 +9,19 @@ import OpsWherePanel from '@/components/OpsWherePanel'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Operaciones | Crown Point Energy',
   description: 'Ocho concesiones en tres cuencas. Explotación y exploración de petróleo liviano y gas natural en Argentina.',
   alternates: { canonical: 'https://crownpointenergy.com/operaciones' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Operations | Crown Point Energy",
+    description: "Eight concessions across three basins. Production and exploration of light crude oil and natural gas in Argentina.",
+  }
 }
 
 export default async function OperacionesPage() {
@@ -36,8 +45,8 @@ export default async function OperacionesPage() {
     ? 'Explotaciones y exploraciones de petróleo liviano y gas natural en áreas estratégicas de la región centro y sur de Argentina.'
     : ledeEs.replace('gas natural y crudo liviano', 'petróleo liviano y gas natural')
   const introEn = !ledeEn || ledeEn === 'A diversified portfolio of producing assets with development and exploration upside, strategically distributed across central and southern Argentina.'
-    ? 'Light oil and natural gas production and exploration in strategic areas of central and southern Argentina.'
-    : ledeEn.replace('Natural gas and light crude', 'Light oil and natural gas')
+    ? "Production and exploration of light crude oil and gas in strategic areas of central and southern Argentina."
+    : ledeEn.replace(/^(Natural gas and light crude|Light oil and natural gas) production and exploration/, 'Production and exploration of light crude oil and gas')
 
   const kpis = [
     {
@@ -61,7 +70,9 @@ export default async function OperacionesPage() {
     {
       labelEs: 'Producción promedio',
       labelEn: 'Average production',
-      val: formatFigures(f['ops.kpi.production'] || formatNumber(PRODUCTION_1Q2026.avgBoePerDay, 'es')),
+      val: lang === 'en'
+        ? (f['ops.kpi.production'] || formatNumber(PRODUCTION_1Q2026.avgBoePerDay, 'en')).replace(/(\d)\.(?=\d{3}\b)/g, '$1,')
+        : formatFigures(f['ops.kpi.production'] || formatNumber(PRODUCTION_1Q2026.avgBoePerDay, 'es')),
       unitEs: PRODUCTION_1Q2026.unit,
       unitEn: PRODUCTION_1Q2026.unit,
       metaEs: f['ops.kpi.production.meta'] || `Producción · Q1 2026`,
@@ -72,9 +83,9 @@ export default async function OperacionesPage() {
       labelEn: 'Production mix',
       val: productionMixRatio(f['ops.kpi.mix']),
       unitEs: 'petróleo / gas',
-      unitEn: 'oil / gas',
+      unitEn: 'oil/gas',
       metaEs: 'Balance petróleo/gas',
-      metaEn: 'Oil/gas balance',
+      metaEn: 'Oil/gas split',
     },
   ]
 
@@ -84,7 +95,7 @@ export default async function OperacionesPage() {
         <div className="ops-hero-media">
           <Image
             src={heroImg}
-            alt={lang === 'es' ? 'Yacimiento y operaciones de Crown Point Energía en Argentina' : 'Crown Point oilfield operations in Argentina'}
+            alt={lang === 'es' ? 'Yacimiento y operaciones de Crown Point Energía en Argentina' : "Crown Point Energía field and operations in Argentina"}
             fill
             priority
             className="ops-hero-img"
@@ -95,7 +106,7 @@ export default async function OperacionesPage() {
         <div className="container ops-hero-content">
           <p className="ops-hero-eyebrow">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Escala</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>Scale</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>Portfolio</span>
           </p>
           <h1 className="ops-hero-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Ocho concesiones en tres cuencas</span>
@@ -137,17 +148,17 @@ export default async function OperacionesPage() {
           <div className="ops-where-frame">
             <h2 className="ops-where-title">
               <span className="lang-es" aria-hidden={lang !== 'es'}>Dónde estamos</span>
-              <span className="lang-en" aria-hidden={lang !== 'en'}>Where we are</span>
+              <span className="lang-en" aria-hidden={lang !== 'en'}>Where we operate</span>
             </h2>
             <p className="ops-where-hint">
               <span className="lang-es" aria-hidden={lang !== 'es'}>
                 Haz clic sobre los yacimientos para más información.
               </span>
               <span className="lang-en" aria-hidden={lang !== 'en'}>
-                Click the fields for more information.
+                Click on a field for more information.
               </span>
             </p>
-            <OpsWherePanel blocks={allBlocks} lang={lang} photosBySlug={photosBySlug} />
+            <OpsWherePanel blocks={lang === 'en' ? allBlocks.map(englishBlock) : allBlocks} lang={lang} photosBySlug={photosBySlug} />
           </div>
         </div>
       </section>

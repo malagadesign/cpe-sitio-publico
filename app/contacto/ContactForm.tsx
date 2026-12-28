@@ -22,10 +22,10 @@ const TIPOS_ES = [
 const TIPOS_EN = [
   { value: 'Relaciones con Inversores', label: 'Investor Relations' },
   { value: TIPO_COMERCIAL, label: 'Commercial' },
-  { value: 'Operaciones y alianzas', label: 'Operations & partnerships' },
-  { value: 'Proveedores y compras', label: 'Procurement & suppliers' },
-  { value: 'Prensa y medios', label: 'Press & media' },
-  { value: 'Corporativo / general', label: 'Corporate / general' },
+  { value: 'Operaciones y alianzas', label: 'Operations and Partnerships' },
+  { value: 'Proveedores y compras', label: 'Suppliers and Procurement' },
+  { value: 'Prensa y medios', label: 'Press and Media' },
+  { value: 'Corporativo / general', label: 'Corporate / General' },
 ]
 
 const PRODUCTOS_ES = [
@@ -142,7 +142,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
 
   return (
     <form className="con-form" onSubmit={handleSubmit} noValidate={false}>
-      <HoneypotFields />
+      <HoneypotFields lang={lang} />
       {errMsg && <div className="con-form-error" role="alert">{errMsg}</div>}
 
       <div className="con-form-row">
@@ -184,7 +184,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
             type="email"
             name="email"
             required
-            placeholder="correo@ejemplo.com"
+            placeholder={lang === 'es' ? 'correo@ejemplo.com' : "email@example.com"}
             autoComplete="email"
           />
         </div>
@@ -207,7 +207,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
         <div className="con-field con-field--full">
           <label htmlFor="con-tipo">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Tipo de consulta</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>Enquiry type</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>Inquiry type</span>
           </label>
           <select
             id="con-tipo"
@@ -218,7 +218,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
             className={tipo ? 'con-select--filled' : undefined}
           >
             <option value="" disabled>
-              {lang === 'es' ? 'Seleccionar tipo de consulta' : 'Select enquiry type'}
+              {lang === 'es' ? 'Seleccionar tipo de consulta' : 'Select an inquiry type'}
             </option>
             {tipos.map(t => (
               <option key={t.value} value={t.value}>
@@ -264,7 +264,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
               id="con-volumen"
               type="text"
               name="volumen"
-              placeholder="ej. 500 bbl/d / 1 MMcf/d"
+              placeholder={lang === 'es' ? 'ej. 500 bbl/d / 1 MMcf/d' : "e.g. 500 bbl/d / 1 MMcf/d"}
             />
           </div>
         </div>
@@ -282,7 +282,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
             required
             rows={2}
             placeholder={
-              lang === 'es' ? 'Contanos brevemente qué necesitás' : 'Tell us briefly what you need'
+              lang === 'es' ? 'Contanos brevemente qué necesitás' : 'Briefly describe your inquiry'
             }
           />
         </div>
@@ -297,7 +297,7 @@ function ContactFormInner({ lang }: { lang: 'es' | 'en' }) {
                 Quiero recibir novedades e información
               </span>
               <span className="lang-en" aria-hidden={lang !== 'en'}>
-                I want to receive news and updates
+                I would like to receive news and information
               </span>
             </span>
           </label>

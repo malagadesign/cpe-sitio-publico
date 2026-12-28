@@ -1,10 +1,19 @@
 import LegalPageShell from '@/components/LegalPageShell'
 import { getEffectiveLang } from '@/lib/lang'
 
-export const metadata = {
+const esMetadata = {
   title: 'Privacidad y cookies — Crown Point Energy',
   description: 'Cómo Crown Point Energy trata datos personales y cookies en su sitio web.',
   alternates: { canonical: 'https://crownpointenergy.com/legal/privacidad' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang('es') === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Privacy and Cookies — Crown Point Energy",
+    description: "How Crown Point Energy handles personal data and cookies on its website.",
+  }
 }
 
 export default async function PrivacidadPage() {
@@ -14,9 +23,9 @@ export default async function PrivacidadPage() {
       lang={lang}
       section="privacidad"
       titleEs="Privacidad y cookies"
-      titleEn="Privacy and cookies"
+      titleEn="Privacy and Cookies"
       ledeEs="Cómo tratamos los datos personales y el uso de cookies en este sitio."
-      ledeEn="How we handle personal data and cookies on this site."
+      ledeEn="How we process personal data and use cookies on this website."
     >
       <div className="lang-es" aria-hidden={lang !== 'es'}>
         <h2>Datos personales</h2>
@@ -54,34 +63,14 @@ export default async function PrivacidadPage() {
 
       <div className="lang-en" aria-hidden={lang !== 'en'}>
         <h2>Personal data</h2>
-        <p>
-          Crown Point Energy Inc. (through its Argentine subsidiary Crown Point Energía S.A.) only collects
-          personal data that you voluntarily provide through the contact form (name, last name, email, phone,
-          message and, where applicable, commercial details). This data is used exclusively to respond to your
-          inquiry and is not shared with third parties without your consent.
-        </p>
-
+        <p>Crown Point Energía S.A. collects only the personal data you voluntarily provide through the contact form (first name, last name, email, phone number, message and, where applicable, business details). This data is used solely to respond to your inquiry and is not shared with third parties without your consent.</p>
         <h2>Cookies</h2>
-        <p>
-          This site uses first-party cookies to remember language preferences and cookie acceptance, and analytics
-          cookies (Google Analytics) to measure site usage anonymously. We do not use advertising or commercial
-          tracking cookies.
-        </p>
-        <p>
-          You can disable analytics cookies in your browser settings. Functional cookies are necessary for the
-          site to work correctly.
-        </p>
-
+        <p>This website uses first-party cookies to remember your language and cookie-consent preferences, and analytics cookies (Google Analytics) to measure website usage anonymously. We do not use advertising or tracking cookies for commercial purposes.</p>
+        <p>You may disable analytics cookies through your browser settings. Functional cookies are necessary for the website to operate properly.</p>
         <h2>Data retention</h2>
-        <p>
-          Contact form data is kept for a maximum of 24 months. You may request rectification or deletion by
-          writing to <a href="mailto:info@crownpointenergy.com">info@crownpointenergy.com</a>.
-        </p>
-
+        <p>Contact form data is retained for a maximum of 24 months. You may request its rectification or deletion by writing to <a href="mailto:info@crownpointenergy.com">info@crownpointenergy.com</a>.</p>
         <h2>Applicable law</h2>
-        <p>
-          This policy is governed by Argentine Personal Data Protection Law 25,326 and its regulatory rules.
-        </p>
+        <p>This policy is governed by Argentine Personal Data Protection Law No. 25,326 and its implementing regulations.</p>
       </div>
     </LegalPageShell>
   )

@@ -5,11 +5,20 @@ import AgmDocsSearch, { type AgmDoc } from './AgmDocsSearch'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Asambleas | Inversores | Crown Point Energy',
   description:
     'Materiales de asamblea de Crown Point Energy Inc.: circulares, noticias y formularios de proxy archivados en SEDAR+.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/asambleas' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Shareholder Meetings | Investors | Crown Point Energy",
+    description: "Meeting materials of Crown Point Energy Inc.: information circulars, notices and forms of proxy filed on SEDAR+.",
+  }
 }
 
 type IrDoc = {
@@ -88,7 +97,7 @@ export default async function AsambleasPage() {
               .
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Information circulars, notices and proxy forms for Crown Point Energy Inc. annual meetings. Filed on{' '}
+              Information circulars, notices and forms of proxy for the annual general meetings of Crown Point Energy Inc. Filed on{' '}
               <a href="https://www.sedarplus.ca/" target="_blank" rel="noopener noreferrer">
                 SEDAR+
               </a>

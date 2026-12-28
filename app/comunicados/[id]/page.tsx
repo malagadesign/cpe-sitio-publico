@@ -35,10 +35,11 @@ async function getComunicado(id: string): Promise<Comunicado | null> {
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const data = await getComunicado(params.id).catch(() => null)
-  if (!data) return { title: 'Comunicado | Crown Point Energy' }
+  const lang = getEffectiveLang('es')
+  if (!data) return { title: lang === 'en' ? 'Press release | Crown Point Energy' : 'Comunicado | Crown Point Energy' }
 
-  const title = `${data.titulo_es || data.titulo_en} | Crown Point Energy`
-  const description = (data.resumen_es || data.resumen_en || 'Comunicado de prensa de Crown Point Energy (TSXV: CWV).').slice(0, 200)
+  const title = `${(lang === 'en' && data.titulo_en) || data.titulo_es || data.titulo_en} | Crown Point Energy`
+  const description = ((lang === 'en' && data.resumen_en) || data.resumen_es || data.resumen_en || (lang === 'en' ? 'Crown Point Energy press release (TSXV: CWV).' : 'Comunicado de prensa de Crown Point Energy (TSXV: CWV).')).slice(0, 200)
   const canonical = `${BASE}/comunicados/${data.id}`
 
   return {
@@ -47,13 +48,13 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     alternates: { canonical },
     openGraph: {
       type: 'article',
-      title: data.titulo_es || data.titulo_en,
+      title: (lang === 'en' && data.titulo_en) || data.titulo_es || data.titulo_en,
       description,
       url: canonical,
       siteName: 'Crown Point Energy',
       publishedTime: data.fecha ? new Date(data.fecha + 'T12:00:00Z').toISOString() : undefined,
     },
-    twitter: { card: 'summary', title: data.titulo_es || data.titulo_en, description },
+    twitter: { card: 'summary', title: (lang === 'en' && data.titulo_en) || data.titulo_es || data.titulo_en, description },
   }
 }
 
@@ -66,9 +67,9 @@ const TIPO_LABELS: Record<string, { es: string; en: string }> = {
   gobierno:   { es: 'Gobierno corporativo',   en: 'Corporate governance' },
 }
 
-function fmtFecha(iso: string) {
+function fmtFecha(iso: string, lang: 'es' | 'en') {
   const d = new Date(iso + 'T12:00:00Z')
-  return d.toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-AR', { day: '2-digit', month: 'long', year: 'numeric' })
 }
 
 function publicUrl(path: string) {
@@ -88,8 +89,8 @@ export default async function ComunicadoDetailPage({ params }: { params: { id: s
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
-    headline: (data.titulo_es || data.titulo_en || '').slice(0, 110),
-    description: data.resumen_es || data.resumen_en || undefined,
+    headline: ((lang === 'en' && data.titulo_en) || data.titulo_es || data.titulo_en || '').slice(0, 110),
+    description: (lang === 'en' && data.resumen_en) || data.resumen_es || data.resumen_en || undefined,
     datePublished: data.fecha ? new Date(data.fecha + 'T12:00:00Z').toISOString() : undefined,
     dateModified: data.updated_at ? new Date(data.updated_at).toISOString() : undefined,
     mainEntityOfPage: `${BASE}/comunicados/${data.id}`,
@@ -107,7 +108,7 @@ export default async function ComunicadoDetailPage({ params }: { params: { id: s
             <span>/</span>
             <Link href="/comunicados"><span className="lang-es" aria-hidden={lang !== 'es'}>Comunicados</span><span className="lang-en" aria-hidden={lang !== 'en'}>Press releases</span></Link>
             <span>/</span>
-            <span>{data.periodo || fmtFecha(data.fecha)}</span>
+            <span>{data.periodo || fmtFecha(data.fecha, lang)}</span>
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 'var(--s-4)', flexWrap: 'wrap' }}>
             <span className="chip">
@@ -115,7 +116,7 @@ export default async function ComunicadoDetailPage({ params }: { params: { id: s
               <span className="lang-en" aria-hidden={lang !== 'en'}>{label.en}</span>
             </span>
             <span style={{ fontSize: 13, color: 'var(--fg-muted)', fontFamily: 'var(--font-mono)' }}>
-              {fmtFecha(data.fecha)}
+              {fmtFecha(data.fecha, lang)}
             </span>
           </div>
           <h1 style={{ marginTop: 0 }}>

@@ -3,9 +3,9 @@
 const WA_URL = 'https://wa.me/541150325600'
 const MAIL_URL = 'mailto:ir@crownpointenergy.com'
 
-export default function FloatingAccess() {
+export default function FloatingAccess({ lang }: { lang: 'es' | 'en' }) {
   return (
-    <aside className="float-access" aria-label="Accesos directos">
+    <aside className="float-access" aria-label={lang === 'es' ? 'Accesos directos' : "Quick links"}>
       <a
         className="float-access__btn"
         href={WA_URL}
@@ -37,7 +37,7 @@ export default function FloatingAccess() {
       <button
         type="button"
         className="float-access__btn"
-        aria-label="Volver arriba"
+        aria-label={lang === 'es' ? 'Volver arriba' : "Back to top"}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">

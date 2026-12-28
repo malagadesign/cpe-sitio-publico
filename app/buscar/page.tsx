@@ -1,37 +1,48 @@
+import { investorEnglish } from '@/lib/investor-english'
 import { createSupabaseServerAdminClient } from '@/lib/supabase'
 import { getEffectiveLang } from '@/lib/lang'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata = {
+const esMetadata = {
   title: 'Buscar | Crown Point Energy',
   description: 'Buscá comunicados, operaciones y documentos de Crown Point Energy.',
   alternates: { canonical: 'https://crownpointenergy.com/buscar' },
   robots: { index: false, follow: true },
 }
 
+export async function generateMetadata() {
+  if (getEffectiveLang('es') === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Search | Crown Point Energy",
+    description: "Search Crown Point Energy press releases, operations and documents.",
+  }
+}
+
 type Result = { title: string; snippet: string; href: string; kind: string }
 
-async function search(q: string): Promise<Result[]> {
+async function search(q: string, lang: 'es' | 'en'): Promise<Result[]> {
   if (!q.trim()) return []
   const db = createSupabaseServerAdminClient()
+  const en = lang === 'en'
   const like = `%${q}%`
 
   const [comunicados, operaciones, documentos, hechos] = await Promise.all([
     db.from('comunicados')
-      .select('id, titulo_es, resumen_es')
+      .select('id, titulo_es, resumen_es, titulo_en, resumen_en')
       .eq('publicado', true)
-      .or(`titulo_es.ilike.${like},resumen_es.ilike.${like}`)
+      .or(en ? `titulo_es.ilike.${like},resumen_es.ilike.${like},titulo_en.ilike.${like},resumen_en.ilike.${like}` : `titulo_es.ilike.${like},resumen_es.ilike.${like}`)
       .limit(8),
     db.from('operations_blocks')
-      .select('slug, titulo, lede_es')
+      .select('slug, titulo, lede_es, lede_en')
       .eq('activo', true)
-      .or(`titulo.ilike.${like},lede_es.ilike.${like}`)
+      .or(en ? `titulo.ilike.${like},lede_es.ilike.${like},lede_en.ilike.${like}` : `titulo.ilike.${like},lede_es.ilike.${like}`)
       .limit(8),
     db.from('documentos')
-      .select('id, titulo_es')
+      .select('id, titulo_es, titulo_en')
       .eq('publico', true)
-      .ilike('titulo_es', like)
+      .or(en ? `titulo_es.ilike.${like},titulo_en.ilike.${like}` : `titulo_es.ilike.${like}`)
       .limit(8),
     db.from('cnv_hechos')
       .select('doc_id, descripcion, pdf_url')
@@ -41,24 +52,24 @@ async function search(q: string): Promise<Result[]> {
 
   const results: Result[] = []
   for (const c of comunicados.data ?? []) {
-    results.push({ title: c.titulo_es, snippet: c.resumen_es ?? '', href: `/comunicados/${c.id}`, kind: 'Comunicado' })
+    results.push({ title: (en && c.titulo_en) || c.titulo_es, snippet: (en && c.resumen_en) || c.resumen_es || '', href: `/comunicados/${c.id}`, kind: en ? 'Press release' : 'Comunicado' })
   }
   for (const o of operaciones.data ?? []) {
-    results.push({ title: o.titulo, snippet: o.lede_es ?? '', href: `/operaciones#${o.slug}`, kind: 'Operaciones' })
+    results.push({ title: o.titulo, snippet: (en && o.lede_en) || o.lede_es || '', href: `/operaciones#${o.slug}`, kind: en ? 'Operations' : 'Operaciones' })
   }
   for (const d of documentos.data ?? []) {
-    results.push({ title: d.titulo_es, snippet: '', href: `/inversores`, kind: 'Documento' })
+    results.push({ title: en ? investorEnglish(d.titulo_es, d.titulo_en) : d.titulo_es, snippet: '', href: `/inversores`, kind: en ? 'Document' : 'Documento' })
   }
   for (const h of hechos.data ?? []) {
-    results.push({ title: h.descripcion, snippet: '', href: h.pdf_url ?? '/inversores#hechos-cnv', kind: 'Hecho relevante CNV' })
+    results.push({ title: en ? investorEnglish(h.descripcion) : h.descripcion, snippet: '', href: h.pdf_url ?? '/inversores#hechos-cnv', kind: en ? 'CNV material event' : 'Hecho relevante CNV' })
   }
   return results
 }
 
 export default async function BuscarPage({ searchParams }: { searchParams: { q?: string } }) {
   const q = searchParams.q ?? ''
-  const results = q ? await search(q) : []
-  const lang = await getEffectiveLang('es')
+  const lang = getEffectiveLang('es')
+  const results = q ? await search(q, lang) : []
 
   return (
     <section className="section" style={{ minHeight: '60vh' }}>
@@ -80,10 +91,10 @@ export default async function BuscarPage({ searchParams }: { searchParams: { q?:
         <form action="/buscar" style={{ marginBottom: 32, display: 'flex', gap: 8 }}>
           <input
             type="search" name="q" defaultValue={q}
-            placeholder="Buscar comunicados, operaciones, documentos…"
+            placeholder={lang === 'es' ? 'Buscar comunicados, operaciones, documentos…' : "Search press releases, operations, documents…"}
             style={{ flex: 1, fontSize: 14, padding: '10px 14px', border: '1px solid var(--rule)', borderRadius: 'var(--r-md)', background: 'var(--surface)', color: 'var(--fg)' }}
           />
-          <button type="submit" className="btn btn-primary" style={{ fontSize: 14, padding: '10px 20px' }}>Buscar</button>
+          <button type="submit" className="btn btn-primary" style={{ fontSize: 14, padding: '10px 20px' }}>{lang === 'en' ? 'Search' : 'Buscar'}</button>
         </form>
 
         {q && results.length === 0 && (

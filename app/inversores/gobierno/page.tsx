@@ -1,3 +1,4 @@
+import { investorEnglish } from '@/lib/investor-english'
 import { getCmsState } from '@/lib/cms'
 import { createSupabaseServerAdminClient } from '@/lib/supabase'
 import { getEffectiveLang } from '@/lib/lang'
@@ -5,11 +6,20 @@ import GobDocsSearch, { type GobDoc } from './GobDocsSearch'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Gobierno corporativo | Inversores | Crown Point Energy',
   description:
     'Documentos de gobierno corporativo de Crown Point Energy Inc.: mandatos de comités, políticas y códigos de conducta.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/gobierno' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Corporate Governance | Investors | Crown Point Energy",
+    description: "Corporate governance documents of Crown Point Energy Inc.: committee charters, policies and codes of conduct.",
+  }
 }
 
 type IrDoc = {
@@ -64,7 +74,7 @@ export default async function GobiernoPage() {
     const rows = (docsRes.data ?? []) as IrDoc[]
     docs = rows.map(d => ({
       id: d.id,
-      title: lang === 'es' ? d.titulo_es || d.titulo_en : d.titulo_en || d.titulo_es,
+      title: lang === 'es' ? d.titulo_es || d.titulo_en : investorEnglish(d.titulo_es, d.titulo_en),
       url: d.url,
     }))
   } catch {
@@ -78,17 +88,17 @@ export default async function GobiernoPage() {
         ? [
             {
               id: 'gob-audit',
-              title: 'Audit Committee Mandate',
+              title: 'Audit Committee Charter',
               url: GOB_FALLBACK[0].url,
             },
             {
               id: 'gob-comp',
-              title: 'Compensation Committee Mandate',
+              title: 'Compensation Committee Charter',
               url: GOB_FALLBACK[1].url,
             },
             {
               id: 'gob-hse',
-              title: 'Reserves, Health, Safety and Environment Committee Mandate',
+              title: 'Reserves, Health, Safety and Environment Committee Charter',
               url: GOB_FALLBACK[2].url,
             },
             {
@@ -115,8 +125,7 @@ export default async function GobiernoPage() {
               emisores junior.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Crown Point Energy Inc. trades on the TSX Venture Exchange and reports under Canadian rules for junior
-              issuers.
+              Crown Point Energy Inc. is listed on the TSX Venture Exchange and reports under Canadian rules applicable to venture issuers.
             </span>
           </p>
         </div>

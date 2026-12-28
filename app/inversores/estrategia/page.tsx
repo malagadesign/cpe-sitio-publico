@@ -3,11 +3,20 @@ import { getEffectiveLang } from '@/lib/lang'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Estrategia | Inversores | Crown Point Energy',
   description:
     'Estrategia de crecimiento sostenible de Crown Point Energía: optimización de producción, disciplina financiera, crecimiento estratégico y transparencia.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/estrategia' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Strategy | Investors | Crown Point Energy",
+    description: "Crown Point Energía's sustainable growth strategy: production optimization, financial discipline, strategic growth and transparency.",
+  }
 }
 
 const PILLARS = [
@@ -18,7 +27,7 @@ const PILLARS = [
     body_es:
       'Trabajamos para maximizar el potencial de nuestros yacimientos a través de mejoras operativas, intervenciones en pozos y recuperación secundaria, para sostener la producción y extender la vida útil de nuestros activos.',
     body_en:
-      'We work to maximize the potential of our fields through operational improvements, well interventions and secondary recovery, to sustain production and extend the life of our assets.',
+      "The goal is to maximize the potential of our fields through operational improvements, well interventions and secondary recovery, sustaining production and extending the productive life of our assets.",
   },
   {
     num: '02',
@@ -27,7 +36,7 @@ const PILLARS = [
     body_es:
       'Evaluamos cada inversión con criterios rigurosos de rentabilidad y eficiencia, aprobando únicamente proyectos con TIR > 30% a precios conservadores. Mantenemos Net Debt/EBITDA por debajo de 1,5x en todo momento.',
     body_en:
-      'We evaluate every investment with rigorous return and efficiency criteria, approving only projects with IRR > 30% at conservative prices. We keep Net Debt/EBITDA below 1.5x at all times.',
+      "Every investment is assessed against rigorous profitability and efficiency criteria, and only projects with an IRR above 30% at conservative price assumptions are approved. Net Debt/EBITDA is kept below 1.5x at all times.",
   },
   {
     num: '03',
@@ -36,7 +45,7 @@ const PILLARS = [
     body_es:
       'Buscamos oportunidades de adquisición y desarrollo de activos que complementen nuestras operaciones, aprovechando el propio expertise y conocimiento de las cuencas donde operamos.',
     body_en:
-      'We pursue acquisition and development opportunities that complement our operations, leveraging our expertise and knowledge of the basins where we operate.',
+      "We pursue acquisition and asset development opportunities that complement our operations, leveraging our in-house expertise and knowledge of the basins where we operate.",
   },
   {
     num: '04',
@@ -45,7 +54,7 @@ const PILLARS = [
     body_es:
       'Promovemos una gestión transparente y relaciones de confianza con nuestros inversores, colaboradores, autoridades y comunidades, basadas en el cumplimiento de nuestros compromisos y una visión de largo plazo. Cumplimos con NI 51-101 y NI 52-110.',
     body_en:
-      'We promote transparent management and trusted relationships with investors, employees, authorities and communities, grounded in meeting our commitments and a long-term view. We comply with NI 51-101 and NI 52-110.',
+      "Management is grounded in transparency and in relationships of trust with investors, employees, authorities and communities, built on fulfilling commitments and a long-term vision. The Company complies with NI 51-101 and NI 52-110.",
   },
 ] as const
 
@@ -59,7 +68,7 @@ export default async function EstrategiaPage() {
         <div className="container">
           <p className="est-eyebrow">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Lineamientos</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>Guidelines</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>Strategic guidelines</span>
           </p>
           <h1 id="est-heading" className="est-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>
@@ -76,8 +85,7 @@ export default async function EstrategiaPage() {
               argentinas.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              We work to strengthen existing assets, optimize production and identify new investment opportunities
-              that consolidate our presence in Argentina&apos;s energy basins.
+              We work to enhance our existing assets, optimize production and identify new investment opportunities that allow us to consolidate our presence in Argentina's hydrocarbon basins.
             </span>
           </p>
         </div>

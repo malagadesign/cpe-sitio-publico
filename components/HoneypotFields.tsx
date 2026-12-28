@@ -6,7 +6,7 @@ import { HONEYPOT_FIELD, TIMESTAMP_FIELD } from '@/lib/antispam'
 // Hidden anti-bot fields for public forms. Renders a honeypot input (humans
 // never see or fill it) and a render-timestamp input (set after mount to avoid
 // SSR hydration mismatch). Parent forms read them by name, so no props needed.
-export default function HoneypotFields() {
+export default function HoneypotFields({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const tsRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function HoneypotFields() {
   return (
     <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
       <label>
-        No completar este campo
+        {lang === 'en' ? 'Do not fill in this field' : 'No completar este campo'}
         <input
           type="text"
           name={HONEYPOT_FIELD}

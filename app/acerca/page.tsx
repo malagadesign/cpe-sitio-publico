@@ -5,23 +5,32 @@ import { getEffectiveLang } from '@/lib/lang'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Somos | Crown Point Energy',
   description: 'Quiénes somos, misión, visión, principios e historia de Crown Point Energía S.A.',
   alternates: { canonical: 'https://crownpointenergy.com/acerca' },
 }
 
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "About Us | Crown Point Energy",
+    description: "Who we are, mission, vision, principles and history of Crown Point Energía S.A.",
+  }
+}
+
 const TIMELINE = [
-  { year: '2005', width: 183, es: 'Creación de Crown Point Energía', en: 'Crown Point Energía founded' },
-  { year: '2010', width: 168, es: 'Adquisición de Antrim Energy Ltd.', en: 'Acquisition of Antrim Energy Ltd.' },
-  { year: '2014–15', width: 291, es: 'Ingreso de Liminar Energía S.A. como accionista mayoritario en Crown Point Energy Inc.', en: 'Liminar Energía S.A. joins as majority shareholder of Crown Point Energy Inc.' },
-  { year: '2014–17', width: 312, es: 'Puesta en valor: evaluación, cambio de management, reducción de costos y nuevo modelo de negocio', en: 'Value creation: evaluation, management change, cost reduction and new business model' },
-  { year: '2017–19', width: 300, es: 'Incremento al 34,74% de la participación en la UTE RCLV — Provincia de Tierra del Fuego', en: 'Increase to 34.74% in the RCLV JV — Tierra del Fuego Province' },
-  { year: '2021', width: 300, es: 'Adquisición del 50% de participación en la UTE Chañares Herrados — Provincia de Mendoza', en: 'Acquisition of 50% stake in Chañares Herrados JV — Mendoza Province' },
-  { year: '2021', width: 185, es: 'Ingreso al régimen de oferta pública CNV', en: 'Listed on the CNV public offering regime' },
-  { year: '2022', width: 300, es: 'Adquisición del 50% de participación en Puesto Pozo Cercado Oriental — Provincia de Mendoza', en: 'Acquisition of 50% stake in Puesto Pozo Cercado Oriental — Mendoza Province' },
-  { year: '2024', width: 300, es: 'Adquisición del 100% de Piedra Clavada y Koluel Kaike — Provincia de Santa Cruz', en: 'Acquisition of 100% of Piedra Clavada and Koluel Kaike — Santa Cruz Province' },
-  { year: '2025', width: 300, es: 'Adquisición del 95% de El Tordillo, La Tapera y Puesto Quiroga — Provincia de Chubut', en: 'Acquisition of 95% of El Tordillo, La Tapera and Puesto Quiroga — Chubut Province' },
+  { year: '2005', width: 183, es: 'Creación de Crown Point Energía', en: "Incorporation of Crown Point Energía" },
+  { year: '2010', width: 168, es: 'Adquisición de Antrim Energy Ltd.', en: "Acquisition of Antrim Energy Ltd." },
+  { year: '2014–15', width: 291, es: 'Ingreso de Liminar Energía S.A. como accionista mayoritario en Crown Point Energy Inc.', en: "Liminar Energía S.A. becomes the majority shareholder of Crown Point Energy Inc." },
+  { year: '2014–17', width: 312, es: 'Puesta en valor: evaluación, cambio de management, reducción de costos y nuevo modelo de negocio', en: "Turnaround: asset evaluation, management change, cost reduction and a new business model" },
+  { year: '2017–19', width: 300, es: 'Incremento al 34,74% de la participación en la UTE RCLV — Provincia de Tierra del Fuego', en: "Working interest in the RCLV Joint Venture (UTE) increased to 34.74% — Province of Tierra del Fuego" },
+  { year: '2021', width: 300, es: 'Adquisición del 50% de participación en la UTE Chañares Herrados — Provincia de Mendoza', en: "Acquisition of a 50% working interest in the Chañares Herrados Joint Venture (UTE) — Province of Mendoza" },
+  { year: '2021', width: 185, es: 'Ingreso al régimen de oferta pública CNV', en: "Admission to the CNV public offering regime" },
+  { year: '2022', width: 300, es: 'Adquisición del 50% de participación en Puesto Pozo Cercado Oriental — Provincia de Mendoza', en: "Acquisition of a 50% working interest in Puesto Pozo Cercado Oriental — Province of Mendoza" },
+  { year: '2024', width: 300, es: 'Adquisición del 100% de Piedra Clavada y Koluel Kaike — Provincia de Santa Cruz', en: "Acquisition of 100% of Piedra Clavada and Koluel Kaike — Province of Santa Cruz" },
+  { year: '2025', width: 300, es: 'Adquisición del 95% de El Tordillo, La Tapera y Puesto Quiroga — Provincia de Chubut', en: "Acquisition of 95% of El Tordillo, La Tapera and Puesto Quiroga — Province of Chubut" },
 ]
 
 export default async function AcercaPage() {
@@ -36,7 +45,7 @@ export default async function AcercaPage() {
         <div className="somos-hero-media">
           <Image
             src={heroImg}
-            alt={lang === 'es' ? 'Operaciones de Crown Point Energía en campo argentino' : 'Crown Point field operations in Argentina'}
+            alt={lang === 'es' ? 'Operaciones de Crown Point Energía en campo argentino' : 'Crown Point Energía operations in the Argentine oilfield'}
             fill
             priority
             className="somos-hero-img"
@@ -58,7 +67,7 @@ export default async function AcercaPage() {
               Contribuimos con la actividad regional, generando empleo e impulsando la economía nacional.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              We contribute to regional activity, creating jobs and driving the national economy.
+              Contributing to regional economic activity, creating jobs and driving the national economy.
             </span>
           </p>
         </div>
@@ -89,19 +98,19 @@ export default async function AcercaPage() {
                   Compartimos una visión de largo plazo orientada a maximizar el potencial de cada activo, impulsando una gestión más eficiente y el desarrollo productivo de la Argentina.
                 </p>
                 <p className="lang-en" aria-hidden={lang !== 'en'}>
-                  We are Crown Point Energía, an Argentine company with more than 20 years of experience in exploration and production of oil and gas in mature conventional fields.
+                  We are Crown Point Energía, an Argentine company with more than 20 years of experience in the exploration and production of oil and gas from mature conventional fields.
                 </p>
                 <p className="lang-en" aria-hidden={lang !== 'en'}>
-                  Through investment and new technologies, we extend field life and recover volumes that still hold great potential—supporting regional activity, jobs and the national economy.
+                  Through investment and the deployment of new technologies, the Company extends the productive life of these fields and recovers volumes that still hold significant potential, helping to sustain regional activity, create jobs and drive the national economy.
                 </p>
                 <p className="lang-en" aria-hidden={lang !== 'en'}>
-                  We operate in Mendoza, Chubut and Santa Cruz, focused on sustaining and growing production through new wells, workovers, facility optimization and operational improvements.
+                  Today, operations span the provinces of Mendoza, Chubut and Santa Cruz, with a focus on increasing and sustaining production levels through new drilling, workovers, facility optimization and operational improvements.
                 </p>
                 <p className="lang-en" aria-hidden={lang !== 'en'}>
-                  We are part of Grupo ST, a multi-sector investment group with presence in energy, finance, insurance, automotive, livestock and technology.
+                  Crown Point Energía is part of Grupo ST, a multi-sector investment group with a presence in strategic sectors such as energy, finance, insurance, the automotive industry, livestock and technology.
                 </p>
                 <p className="lang-en" aria-hidden={lang !== 'en'}>
-                  We share a long-term vision to maximize each asset&apos;s potential and drive productive development in Argentina.
+                  We share a long-term vision aimed at maximizing the potential of each asset, driving more efficient management and the productive development of Argentina.
                 </p>
               </div>
             </div>
@@ -132,7 +141,7 @@ export default async function AcercaPage() {
                     Explorar, desarrollar y producir petróleo y gas de manera eficiente, maximizando el potencial de nuestros activos mediante inversión, tecnología y excelencia operativa, generando valor sostenible que acelere el pulso productivo de la Argentina.
                   </span>
                   <span className="lang-en" aria-hidden={lang !== 'en'}>
-                    Explore, develop and produce oil and gas efficiently, maximizing asset potential through investment, technology and operational excellence—creating sustainable value that accelerates Argentina&apos;s productive pulse.
+                    To explore, develop and produce oil and gas efficiently, maximizing the potential of our assets through investment, technology and operational excellence, and generating sustainable value that accelerates Argentina's productive momentum.
                   </span>
                 </p>
               </div>
@@ -146,7 +155,7 @@ export default async function AcercaPage() {
                     Potenciar el valor de los yacimientos argentinos para que produzcan más, mejor y por más tiempo.
                   </span>
                   <span className="lang-en" aria-hidden={lang !== 'en'}>
-                    Unlock the value of Argentine fields so they produce more, better and for longer.
+                    To enhance the value of Argentine oil and gas fields so that they produce more, better and for longer.
                   </span>
                 </p>
               </div>
@@ -157,7 +166,7 @@ export default async function AcercaPage() {
                 </h3>
                 <ul>
                   <li><span className="lang-es" aria-hidden={lang !== 'es'}>Ética e integridad</span><span className="lang-en" aria-hidden={lang !== 'en'}>Ethics and integrity</span></li>
-                  <li><span className="lang-es" aria-hidden={lang !== 'es'}>Profesionalismo y responsabilidad</span><span className="lang-en" aria-hidden={lang !== 'en'}>Professionalism and responsibility</span></li>
+                  <li><span className="lang-es" aria-hidden={lang !== 'es'}>Profesionalismo y responsabilidad</span><span className="lang-en" aria-hidden={lang !== 'en'}>Professionalism and accountability</span></li>
                   <li><span className="lang-es" aria-hidden={lang !== 'es'}>Transparencia y acceso a la información</span><span className="lang-en" aria-hidden={lang !== 'en'}>Transparency and access to information</span></li>
                   <li><span className="lang-es" aria-hidden={lang !== 'es'}>Respeto por el medioambiente</span><span className="lang-en" aria-hidden={lang !== 'en'}>Respect for the environment</span></li>
                 </ul>
@@ -166,7 +175,7 @@ export default async function AcercaPage() {
             <div className="somos-circle">
               <Image
                 src="/somos/workers-circle.webp"
-                alt={lang === 'es' ? 'Equipo de Crown Point Energía en yacimiento' : 'Crown Point team at the field'}
+                alt={lang === 'es' ? 'Equipo de Crown Point Energía en yacimiento' : 'Crown Point Energía team at the field'}
                 fill
                 sizes="(max-width: 960px) 90vw, 520px"
                 className="somos-circle-img somos-circle-img--workers"
@@ -184,7 +193,7 @@ export default async function AcercaPage() {
           </p>
           <h2 className="somos-history-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Evolución de la Compañía</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>Company milestones</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>The Company's Evolution</span>
           </h2>
           <SomosTimeline items={TIMELINE} lang={lang} />
         </div>

@@ -4,9 +4,9 @@ import Link from 'next/link'
 export type LegalSection = 'terminos' | 'privacidad' | 'avisos' | 'accesibilidad'
 
 const NAV: { id: LegalSection; href: string; es: string; en: string }[] = [
-  { id: 'terminos', href: '/legal/terminos', es: 'Términos y condiciones', en: 'Terms and conditions' },
-  { id: 'privacidad', href: '/legal/privacidad', es: 'Privacidad y cookies', en: 'Privacy and cookies' },
-  { id: 'avisos', href: '/legal/avisos', es: 'Avisos legales', en: 'Legal notices' },
+  { id: 'terminos', href: '/legal/terminos', es: 'Términos y condiciones', en: 'Terms and Conditions' },
+  { id: 'privacidad', href: '/legal/privacidad', es: 'Privacidad y cookies', en: 'Privacy and Cookies' },
+  { id: 'avisos', href: '/legal/avisos', es: 'Avisos legales', en: 'Legal Notices' },
   { id: 'accesibilidad', href: '/legal/accesibilidad', es: 'Accesibilidad', en: 'Accessibility' },
 ]
 

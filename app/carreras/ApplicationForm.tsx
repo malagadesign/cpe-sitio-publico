@@ -208,10 +208,10 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
             </Field>
           </div>
           <div className="form-row cols-2">
-            <Field label="Teléfono" hint="opcional">
+            <Field label={lang === 'en' ? 'Phone' : 'Teléfono'} hint={lang === 'en' ? 'optional' : 'opcional'}>
               <input type="tel" value={data.telefono} onChange={e => set('telefono', e.target.value)} placeholder="+54 …" />
             </Field>
-            <Field label="LinkedIn" hint="opcional">
+            <Field label="LinkedIn" hint={lang === 'en' ? 'optional' : 'opcional'}>
               <input type="url" value={data.linkedin} onChange={e => set('linkedin', e.target.value)} placeholder="linkedin.com/in/…" />
             </Field>
           </div>
@@ -261,7 +261,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
                 <option value="Doctorado">Doctorado</option>
               </select>
             </Field>
-            <Field label="Carrera / especialización" hint="opcional">
+            <Field label="Carrera / especialización" hint={lang === 'en' ? 'optional' : 'opcional'}>
               <input type="text" value={data.carrera} onChange={e => set('carrera', e.target.value)} placeholder="Ing. Petróleo, Geología, CPN…" />
             </Field>
           </div>
@@ -320,7 +320,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
                 <option value="Nativo / bilingüe">Nativo / bilingüe</option>
               </select>
             </Field>
-            <Field label="Otros idiomas" hint="opcional">
+            <Field label="Otros idiomas" hint={lang === 'en' ? 'optional' : 'opcional'}>
               <input type="text" value={data.otros_idiomas} onChange={e => set('otros_idiomas', e.target.value)} placeholder="Portugués (intermedio), Francés (básico)…" />
             </Field>
           </div>
@@ -332,7 +332,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
             <button type="button" className="btn" onClick={() => setStep(1)} style={{ padding: '14px 22px' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ marginRight: 6 }}><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              Volver
+              {lang === 'en' ? 'Back' : 'Volver'}
             </button>
             <button
               type="button"
@@ -341,7 +341,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
               onClick={() => setStep(3)}
               style={{ padding: '14px 28px' }}
             >
-              Continuar
+              {lang === 'en' ? 'Continue' : 'Continuar'}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ marginLeft: 6 }}><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
           </div>
@@ -421,7 +421,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
             </div>
           </Field>
 
-          <Field label="Mensaje / motivación" hint="opcional">
+          <Field label="Mensaje / motivación" hint={lang === 'en' ? 'optional' : 'opcional'}>
             <textarea
               value={data.mensaje}
               onChange={e => set('mensaje', e.target.value)}
@@ -441,7 +441,7 @@ export default function ApplicationForm({ lang }: { lang: 'es' | 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
             <button type="button" className="btn" onClick={() => setStep(2)} style={{ padding: '14px 22px' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ marginRight: 6 }}><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              Volver
+              {lang === 'en' ? 'Back' : 'Volver'}
             </button>
             <button
               type="button"

@@ -1,10 +1,19 @@
 import LegalPageShell from '@/components/LegalPageShell'
 import { getEffectiveLang } from '@/lib/lang'
 
-export const metadata = {
+const esMetadata = {
   title: 'Términos y condiciones — Crown Point Energy',
   description: 'Términos y condiciones de uso del sitio de Crown Point Energy.',
   alternates: { canonical: 'https://crownpointenergy.com/legal/terminos' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang('es') === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Terms and Conditions — Crown Point Energy",
+    description: "Terms and conditions of use of the Crown Point Energy website.",
+  }
 }
 
 export default async function TerminosPage() {
@@ -14,9 +23,9 @@ export default async function TerminosPage() {
       lang={lang}
       section="terminos"
       titleEs="Términos y condiciones"
-      titleEn="Terms and conditions"
+      titleEn="Terms and Conditions"
       ledeEs="Condiciones de uso del sitio web de Crown Point Energía S.A."
-      ledeEn="Terms of use for the Crown Point Energy website."
+      ledeEn="Conditions of use of the Crown Point Energía S.A. website."
     >
       <div className="lang-es" aria-hidden={lang !== 'es'}>
         <h2>Información general</h2>
@@ -63,44 +72,17 @@ export default async function TerminosPage() {
 
       <div className="lang-en" aria-hidden={lang !== 'en'}>
         <h2>General information</h2>
-        <p>
-          This website is owned by Crown Point Energy Inc. and operated through its Argentine subsidiary Crown
-          Point Energía S.A. (collectively, the &quot;Company&quot;). Access to and use of the site implies acceptance of
-          these terms.
-        </p>
-
+        <p>This website is owned by Crown Point Energía S.A. (hereinafter, "the Company"). Access to and use of this website constitute acceptance of these terms.</p>
         <h2>Forward-looking statements</h2>
-        <p>
-          This site may contain forward-looking statements and estimates about future results. Such statements
-          involve known and unknown risks and uncertainties. Actual results may differ materially from
-          projections. The Company assumes no obligation to update these statements publicly except as required by
-          applicable law.
-        </p>
-
+        <p>This website may contain statements and estimates regarding future results. Such statements involve known and unknown risks and uncertainties. Actual results may differ materially from those projected. The Company assumes no obligation to publicly update these statements, except as required by applicable law.</p>
         <h2>TSXV</h2>
-        <p>
-          Neither TSX Venture Exchange nor its Regulation Services Provider (as that term is defined in the
-          policies of TSX Venture Exchange) accepts responsibility for the adequacy or accuracy of this site.
-        </p>
-
+        <p>Neither the TSX Venture Exchange nor its Regulation Services Provider (as that term is defined in the policies of the TSX Venture Exchange) accepts responsibility for the adequacy or accuracy of the content of this website.</p>
         <h2>CNV</h2>
-        <p>
-          Crown Point Energy Inc.&apos;s Argentine subsidiary, Crown Point Energía S.A., is registered as an issuer with
-          the Argentine National Securities Commission (CNV). Documents and financial information filed with the
-          CNV are available on the CNV&apos;s official website.
-        </p>
-
+        <p>Crown Point Energía S.A. is registered in the Registry of Issuers of the National Securities Commission (Comisión Nacional de Valores, CNV) of the Argentine Republic. Documents and financial information filed with the CNV are available on the CNV's official website.</p>
         <h2>Intellectual property</h2>
-        <p>
-          All content on this site (text, images, trademarks, logos) is owned by the Company or by third parties
-          who have authorized its use. Partial or total reproduction is prohibited without express authorization.
-        </p>
-
+        <p>All content on this website (text, images, trademarks, logos) is the property of the Company or of third parties that have authorized its use. Reproduction in whole or in part without express authorization is prohibited.</p>
         <h2>Jurisdiction</h2>
-        <p>
-          These terms are governed by the laws of the Argentine Republic. Any dispute shall be submitted to the
-          ordinary courts of the City of Buenos Aires.
-        </p>
+        <p>These terms are governed by the laws of the Argentine Republic. Any dispute shall be submitted to the jurisdiction of the ordinary courts of the Autonomous City of Buenos Aires.</p>
       </div>
     </LegalPageShell>
   )

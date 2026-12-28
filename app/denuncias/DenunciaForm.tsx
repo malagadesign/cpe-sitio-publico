@@ -100,7 +100,7 @@ export default function DenunciaForm({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
   return (
     <form className="den-form" onSubmit={handleSubmit}>
-      <HoneypotFields />
+      <HoneypotFields lang={lang} />
       {errMsg && (
         <div className="den-error" role="alert">
           {errMsg}

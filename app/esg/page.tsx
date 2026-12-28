@@ -13,11 +13,20 @@ type PoliticaDoc = {
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Sustentabilidad | Crown Point Energy',
   description:
     'Responsabilidad ambiental, social y de gobierno corporativo de Crown Point Energy, y políticas corporativas públicas.',
   alternates: { canonical: 'https://crownpointenergy.com/esg' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Sustainability | Crown Point Energy",
+    description: "Crown Point Energy's environmental, social and corporate governance responsibility, and its public corporate policies.",
+  }
 }
 
 const SUPABASE_POLITICA =
@@ -37,66 +46,67 @@ function presentPolitica(es: string, en: string) {
   if (politicaKey(es) === 'politica-sas') {
     return {
       es: 'Política de seguridad, ambiente y salud',
-      en: 'Safety, environment and health policy',
+      en: "Health, Safety and Environment (HSE) Policy",
     }
   }
-  return { es, en: en || es }
+  const approved = FALLBACK_DOCS.find(doc => politicaKey(doc.es) === politicaKey(es))
+  return { es, en: approved?.en || en || es }
 }
 
 const FALLBACK_DOCS = [
   {
     id: 'consumo',
     es: 'Política de prevención de consumo',
-    en: 'Substance use prevention policy',
+    en: "Drug and Alcohol Prevention Policy",
     href: `${SUPABASE_POLITICA}/1784752745757-POLITICA_de_prevencion_de_consumo_.pdf`,
     tag: 'PDF' as const,
   },
   {
     id: 'sas',
     es: 'Política de seguridad, ambiente y salud',
-    en: 'Safety, environment and health policy',
+    en: "Health, Safety and Environment (HSE) Policy",
     href: `${SUPABASE_POLITICA}/1784752815320-POLITICA_DE_SAS_.pdf`,
     tag: 'PDF' as const,
   },
   {
     id: 'detencion',
     es: 'Política de detención de tareas',
-    en: 'Stop-work policy',
+    en: "Stop Work Authority Policy",
     href: `${SUPABASE_POLITICA}/1784752872437-POLITICA_detencion_de_tareas.pdf`,
     tag: 'PDF' as const,
   },
   {
     id: 'anti',
     es: 'Política anticorrupción',
-    en: 'Anti-corruption policy',
+    en: "Anti-Corruption Policy",
     href: '/biblioteca?cat=gobierno-corporativo',
     tag: 'PDF' as const,
   },
   {
     id: 'codigo',
     es: 'Código de conducta y ética empresarial',
-    en: 'Code of conduct & business ethics',
+    en: "Code of Business Conduct and Ethics",
     href: '/biblioteca?cat=gobierno-corporativo',
     tag: 'PDF' as const,
   },
   {
     id: 'insider',
     es: 'Política de uso de información privilegiada',
-    en: 'Insider trading policy',
+    en: "Insider Trading Policy",
     href: '/biblioteca?cat=gobierno-corporativo',
     tag: 'PDF' as const,
   },
   {
     id: 'whistle',
     es: 'Política de denuncia de irregularidades',
-    en: 'Whistleblower policy',
+    en: "Whistleblower Policy",
     href: '/biblioteca?cat=gobierno-corporativo',
     tag: 'PDF' as const,
   },
   {
     id: 'form',
     es: 'Formulario de denuncias e irregularidades',
-    en: 'Reporting form',
+    en: "Whistleblower and Misconduct Reporting Form",
     href: '/denuncias',
     tag: 'FORMULARIO' as const,
   },
@@ -162,8 +172,7 @@ export default async function EsgPage() {
               nuestra forma de trabajar, con una mirada puesta en el largo plazo.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              We integrate environmental care, people&apos;s safety and community development into how we work, with a
-              long-term view.
+              We embed environmental stewardship, the safety of people and the development of communities into the way we work, with a long-term perspective.
             </span>
           </p>
         </div>
@@ -207,7 +216,7 @@ export default async function EsgPage() {
                         <span className="lang-es" aria-hidden={lang !== 'es'}>{doc.es}</span>
                         <span className="lang-en" aria-hidden={lang !== 'en'}>{doc.en}</span>
                       </span>
-                      <span className="esg-doc-tag">{doc.tag}</span>
+                      <span className="esg-doc-tag">{lang === 'en' && doc.tag === 'FORMULARIO' ? 'FORM' : doc.tag}</span>
                     </>
                   )
                   return (
@@ -242,15 +251,14 @@ export default async function EsgPage() {
                   realizarse de forma anónima. Todas son tratadas con absoluta reserva.
                 </span>
                 <span className="lang-en" aria-hidden={lang !== 'en'}>
-                  Confidential channel to report conduct contrary to the Code of Ethics. Reports may be submitted
-                  anonymously. All are handled with complete confidentiality.
+                  A confidential channel for reporting conduct that breaches the Code of Ethics. Reports may be made anonymously. All reports are handled in the strictest confidence.
                 </span>
               </p>
               <Link href="/denuncias" className="esg-ethics-cta">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/esg/arrow.svg" alt="" width={29} height={15} />
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Hacer una denuncia</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>File a report</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>SUBMIT A REPORT</span>
               </Link>
               <p className="esg-ethics-meta">
                 <a href={`tel:${ethicsPhone.replace(/\s/g, '')}`}>{ethicsPhone}</a>
@@ -271,7 +279,7 @@ export default async function EsgPage() {
               alt={
                 lang === 'es'
                   ? 'Fauna patagónica en el entorno de nuestras operaciones'
-                  : 'Patagonian wildlife in the areas where we operate'
+                  : 'Patagonian wildlife in the surroundings of our operations'
               }
               width={1600}
               height={1067}

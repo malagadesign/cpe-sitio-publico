@@ -11,7 +11,6 @@ function presentOpsCopy(text: string): string {
     .replaceAll('Cuenca San Jorge', 'Cuenca del Golfo San Jorge')
     .replaceAll('95 WI', '95 % WI')
     .replaceAll('crudo mediano', 'petróleo mediano')
-    .replaceAll('medium crude', 'medium oil')
 }
 
 // Admitir tanto las etiquetas del CMS anterior como las ya actualizadas.
@@ -19,16 +18,25 @@ function fieldChips(slug: string, chips: string[], lang: 'es' | 'en'): string[] 
   const oil = lang === 'es' ? 'Petróleo' : 'Oil'
   const labels = chips.map(chip => {
     const label = chip.trim()
+    if (lang === 'en') {
+      const names: Record<string, string> = {
+        '95 % WI': '95% WI', '95 WI': '95% WI', 'Operador': 'Operator',
+        'Operador / Operator': 'Operator', '100% Operador': '100% · Operator',
+        '100% Operador / Operator': '100% · Operator', '2 concesiones': '2 concessions',
+        'Exploratorio': 'Exploration', 'Exploratorio / Exploration': 'Exploration',
+      }
+      if (Object.hasOwn(names, label)) return names[label]
+    }
     if (slug === 'tordillo' && /^(Crudo|Petróleo) & Gas( \/ Oil & Gas)?$/i.test(label)) {
-      return lang === 'es' ? 'Petróleo & Gas' : 'Oil & Gas'
+      return lang === 'es' ? 'Petróleo & Gas' : 'Crude Oil & Gas'
     }
     if (slug === 'piedra' && /^(Crudo|Petróleo) pesado( \/ Heavy (crude|oil))?$/i.test(label)) {
-      return lang === 'es' ? 'Petróleo pesado' : 'Heavy oil'
+      return lang === 'es' ? 'Petróleo pesado' : 'Heavy Crude'
     }
     if (slug === 'chanares') {
       if (/^(Petróleo|Oil)$/i.test(label)) return oil
       if (/^(Medium (crude|oil) · )?(Crudo|Petróleo) mediano$/i.test(label)) {
-        return lang === 'es' ? 'Petróleo mediano' : 'Medium oil'
+        return lang === 'es' ? 'Petróleo mediano' : 'Medium crude'
       }
       return label.replace(/^JV\b/i, 'Joint Venture')
     }
@@ -178,7 +186,7 @@ export default function OpsWherePanel({
   const cmsPhoto = photosBySlug[slug]?.[0]
   const photoSrc = cmsPhoto?.url || FALLBACK_PHOTOS[slug] || FALLBACK_PHOTOS.tordillo
   const photoAlt =
-    cmsPhoto?.alt ||
+    (lang === 'es' && cmsPhoto?.alt) ||
     (lang === 'es'
       ? `Vista del yacimiento ${active?.titulo ?? ''}`
       : `View of the ${active?.titulo ?? ''} field`)
@@ -263,13 +271,13 @@ export default function OpsWherePanel({
 
             <p className="ops-card-lede">
               <span className="lang-es" aria-hidden={lang !== 'es'}>{presentOpsCopy(active.lede_es)}</span>
-              <span className="lang-en" aria-hidden={lang !== 'en'}>{presentOpsCopy(active.lede_en)}</span>
+              <span className="lang-en" aria-hidden={lang !== 'en'}>{active.lede_en}</span>
             </p>
 
             {chips.length > 0 && (
               <div className="ops-card-chips">
                 {chips.map((chip, i) => (
-                  <span className="ops-card-chip" key={i}>{presentOpsCopy(chip)}</span>
+                  <span className="ops-card-chip" key={i}>{lang === 'en' ? chip : presentOpsCopy(chip)}</span>
                 ))}
               </div>
             )}
@@ -284,7 +292,7 @@ export default function OpsWherePanel({
             </p>
             <div className="ops-card-body">
               {(lang === 'es' ? (active.body_es ?? []) : (active.body_en ?? [])).map((para, i) => (
-                <p key={i}>{presentOpsCopy(para)}</p>
+                <p key={i}>{lang === 'en' ? para : presentOpsCopy(para)}</p>
               ))}
             </div>
 
@@ -299,7 +307,7 @@ export default function OpsWherePanel({
                         <span className="lang-en" aria-hidden={lang !== 'en'}>{stat.label_en}</span>
                       </span>
                       {': '}
-                      <span>{presentOpsCopy(lang === 'en' && stat.val_en ? stat.val_en : stat.val)}</span>
+                      <span>{lang === 'en' ? stat.val_en || stat.val : presentOpsCopy(stat.val)}</span>
                     </li>
                   ))}
                 </ul>
@@ -339,7 +347,7 @@ export default function OpsWherePanel({
               fill: #7f85b9;
             }
           `}</style>
-          <ArgentinaMap />
+          <ArgentinaMap lang={lang} />
         </div>
         <div className="ops-map-photo">
           <Image

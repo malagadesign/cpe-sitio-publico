@@ -38,7 +38,7 @@ export default function PeopleAccordion({
               <span className="dir-row-more">
                 <img src="/inversores/directorios/chevron.svg" alt="" width={29} height={15} />
                 <span className="lang-es" aria-hidden={lang !== 'es'}>{open ? 'Ver menos' : 'Ver más'}</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>{open ? 'Show less' : 'See more'}</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>{open ? 'See less' : 'See more'}</span>
               </span>
             </button>
             {hasBio && (

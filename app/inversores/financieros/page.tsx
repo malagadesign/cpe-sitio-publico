@@ -1,3 +1,4 @@
+import { investorEnglish, englishDate } from '@/lib/investor-english'
 import { getCmsState } from '@/lib/cms'
 import { createSupabaseServerAdminClient } from '@/lib/supabase'
 import { getEffectiveLang } from '@/lib/lang'
@@ -5,11 +6,20 @@ import FinDocsSearch, { type FinDoc } from './FinDocsSearch'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Estados financieros | Inversores | Crown Point Energy',
   description:
     'Estados financieros auditados según IFRS y estados contables de Crown Point Energía S.A. ante la CNV.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/financieros' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Financial Statements | Investors | Crown Point Energy",
+    description: "IFRS audited financial statements and statutory financial statements of Crown Point Energía S.A. filed with the CNV.",
+  }
 }
 
 type IrDoc = {
@@ -73,7 +83,7 @@ export default async function FinancierosPage() {
     const rows = (docsRes.data ?? []) as IrDoc[]
     docs = rows.map(d => ({
       id: d.id,
-      title: lang === 'es' ? d.titulo_es || d.titulo_en : d.titulo_en || d.titulo_es,
+      title: lang === 'es' ? d.titulo_es || d.titulo_en : investorEnglish(d.titulo_es, d.titulo_en),
       periodo: d.periodo || (d.fecha ?? ''),
       entidad: entidadLabel(d.entidad),
       url: d.url,
@@ -84,6 +94,13 @@ export default async function FinancierosPage() {
   }
 
   if (docs.length === 0) docs = FIN_FALLBACK
+  if (lang === 'en') {
+    docs = docs.map(doc => ({
+      ...doc,
+      title: investorEnglish(doc.title),
+      periodo: englishDate(doc.periodo).replace(/^Dic /, 'Dec '),
+    }))
+  }
 
   return (
     <div className="fin-page">
@@ -103,8 +120,7 @@ export default async function FinancierosPage() {
               CPESA ante la CNV.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Audited reports under IFRS (International Financial Reporting Standards) and CPESA financial
-              statements filed with the CNV.
+              Audited reports under IFRS (International Financial Reporting Standards) and CPESA statutory financial statements filed with the CNV.
             </span>
           </p>
         </div>

@@ -1,10 +1,19 @@
 import LegalPageShell from '@/components/LegalPageShell'
 import { getEffectiveLang } from '@/lib/lang'
 
-export const metadata = {
+const esMetadata = {
   title: 'Accesibilidad — Crown Point Energy',
   description: 'Compromiso de accesibilidad del sitio web de Crown Point Energy.',
   alternates: { canonical: 'https://crownpointenergy.com/legal/accesibilidad' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang('es') === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Accessibility — Crown Point Energy",
+    description: "Accessibility commitment of the Crown Point Energy website.",
+  }
 }
 
 export default async function AccesibilidadPage() {
@@ -16,7 +25,7 @@ export default async function AccesibilidadPage() {
       titleEs="Accesibilidad"
       titleEn="Accessibility"
       ledeEs="Trabajamos para que el sitio sea usable por la mayor cantidad de personas posible."
-      ledeEn="We work to make this site usable by as many people as possible."
+      ledeEn="We work to make this website usable by as many people as possible."
     >
       <div className="lang-es" aria-hidden={lang !== 'es'}>
         <h2>Nuestro compromiso</h2>
@@ -50,30 +59,13 @@ export default async function AccesibilidadPage() {
 
       <div className="lang-en" aria-hidden={lang !== 'en'}>
         <h2>Our commitment</h2>
-        <p>
-          Crown Point Energy aims to keep public information on this site understandable and operable. The current
-          design prioritizes contrast, readable typography, semantic structure and keyboard navigation across core
-          pages.
-        </p>
-
+        <p>Crown Point Energía S.A. seeks to ensure that the public information on this website is understandable and operable. The current design prioritizes contrast, legible typography, semantic structure and keyboard navigation on the main pages.</p>
         <h2>Reference standards</h2>
-        <p>
-          We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as a reference, as applicable to a
-          corporate site with editorial content, forms and downloadable documents.
-        </p>
-
+        <p>We use the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, as our reference, to the extent applicable to a corporate website with editorial content, forms and downloadable documents.</p>
         <h2>Known limitations</h2>
-        <p>
-          Some historical PDFs or third-party materials may not fully meet accessibility criteria. Interactive maps
-          and embedded content may require text alternatives or additional assistance.
-        </p>
-
+        <p>Some historical PDF documents or third-party materials may not fully meet accessibility criteria. Interactive maps and embedded content may require text alternatives or additional assistance.</p>
         <h2>Contact</h2>
-        <p>
-          If you encounter an access barrier or need content in an alternative format, email{' '}
-          <a href="mailto:info@crownpointenergy.com">info@crownpointenergy.com</a>. We will respond promptly and
-          prioritize fixes where appropriate.
-        </p>
+        <p>If you encounter an accessibility barrier or need content in an alternative format, please write to <a href="mailto:info@crownpointenergy.com">info@crownpointenergy.com</a>. We will respond promptly and prioritize corrections where appropriate.</p>
       </div>
     </LegalPageShell>
   )

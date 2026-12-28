@@ -21,14 +21,18 @@ export default async function HomePage() {
 
   const heroImg = f['hero.home.img'] || '/home/hero.png'
   const heroTitleEs = f['hero.title.es'] || ''
-  const heroTitleEn = f['hero.title.en'] || ''
+  const heroTitleDefaultEn = "Energy that sustains Argentina's productive base"
+  const heroTitleEn = f['hero.title.en']?.replace("Energy that sustains Argentina's productive matrix", heroTitleDefaultEn) || heroTitleDefaultEn
   const heroLedeEs = f['hero.lede.es']?.replace('Producimos gas y petróleo', 'Producimos petróleo y gas') ||
     'Producimos petróleo y gas en tres de las cuencas más importantes de la Argentina con una gestión pensada para el largo plazo.'
-  const heroLedeEn = f['hero.lede.en']?.replace('We produce gas and oil', 'We produce oil and gas') ||
-    "We produce oil and gas in three of Argentina's most important basins with a long-term management approach."
+  const heroLedeDefaultEn = "We produce oil and gas in three of Argentina's most important basins, under a management approach designed for the long term."
+  const heroLedeEn = f['hero.lede.en']?.replace(
+    /^We produce (?:oil and gas|gas and oil) in three of Argentina['’]s most important basins with a long-term management approach\.$/,
+    heroLedeDefaultEn
+  ) || heroLedeDefaultEn
 
   const stats = [
-    { val: f['stats.anios'] || '20+', es: 'años en upstream arg.', en: 'yrs Argentine upstream' },
+    { val: f['stats.anios'] || '20+', es: 'años en upstream arg.', en: 'years in the Argentine upstream' },
     { val: f['stats.ha'] || '372k', es: 'hectáreas operadas', en: 'operated hectares' },
     { val: f['stats.cuencas'] || '3', es: 'cuencas de interés', en: 'basins of interest' },
     { val: String(wells.activos || f['stats.pozos'] || '706'), es: 'pozos productivos', en: 'producing wells' },
@@ -42,7 +46,7 @@ export default async function HomePage() {
           <div className="hero-media">
             <Image
               src={heroImg}
-              alt={f['hero.home.img.alt'] || 'Operaciones Crown Point Energía'}
+              alt={lang === 'en' ? "Crown Point Energía operations" : f['hero.home.img.alt'] || 'Operaciones Crown Point Energía'}
               fill
               priority
               style={{ objectFit: 'cover' }}
@@ -58,13 +62,7 @@ export default async function HomePage() {
                     Energía que sostiene la matriz productiva argentina
                   </span>
                 )}
-              {heroTitleEn
-                ? <span className="lang-en" aria-hidden={lang !== 'en'}>{heroTitleEn}</span>
-                : (
-                  <span className="lang-en" aria-hidden={lang !== 'en'}>
-                    Energy that sustains Argentina&apos;s productive matrix
-                  </span>
-                )}
+              <span className="lang-en" aria-hidden={lang !== 'en'}>{heroTitleEn}</span>
             </h1>
             <p className="hero-lede">
               <span className="lang-es" aria-hidden={lang !== 'es'}>{heroLedeEs}</span>
@@ -84,7 +82,7 @@ export default async function HomePage() {
         <BasinsCard lang={lang} imageSrc="/home/basins-photo.jpg" />
       )}
 
-      <section className="nums-strip nums-strip--figma" aria-label="Crown Point Energía en números">
+      <section className="nums-strip nums-strip--figma" aria-label={lang === 'es' ? 'Crown Point Energía en números' : "Crown Point Energía in numbers"}>
         <div className="container">
           <div className="nums-grid">
             {stats.map(item => (
@@ -113,7 +111,7 @@ export default async function HomePage() {
                 </h2>
               </div>
               <div className="scale-map-visual">
-                <ArgentinaMap />
+                <ArgentinaMap lang={lang} />
               </div>
             </div>
           </div>

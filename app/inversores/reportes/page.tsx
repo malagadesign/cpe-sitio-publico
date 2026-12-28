@@ -1,3 +1,4 @@
+import { investorEnglish, englishDate } from '@/lib/investor-english'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getCmsState } from '@/lib/cms'
@@ -13,11 +14,20 @@ import CalendarioCarousel, { type CalEvent } from './CalendarioCarousel'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Reportes | Inversores | Crown Point Energy',
   description:
     'Hechos relevantes CNV, obligaciones negociables, ESTMA, asambleas y calendario financiero de Crown Point Energy.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/reportes' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Reports | Investors | Crown Point Energy",
+    description: "CNV material events, corporate notes, ESTMA, shareholder meetings and financial calendar of Crown Point Energy.",
+  }
 }
 
 type CnvHecho = {
@@ -61,7 +71,7 @@ function fmtHechoDate(iso: string, lang: 'es' | 'en'): string {
   if (!m) return iso
   const [, y, mo, d] = m
   const month = parseInt(mo, 10) - 1
-  if (lang === 'en') return `${y}-${mo}-${d}`
+  if (lang === 'en') return fmtLongDate(iso, lang)
   return `${d} de ${MESES_LONG[month]} de ${y}`.replace(/^0/, '')
 }
 
@@ -199,7 +209,7 @@ const MEETING_FALLBACK: ShareholderMeeting = {
   nota_es:
     'Convocatoria, Notice & Access y Formulario de Proxy disponibles en la sección AGM. Materiales presentados ante SEDAR+.',
   nota_en:
-    'Notice of Meeting, Notice & Access and Proxy Form available in the AGM section. Materials filed on SEDAR+.',
+    "Notice of Meeting, Notice-and-Access notification and Form of Proxy available in the AGM section. Materials filed on SEDAR+.",
   record_date: '2025-11-17',
   sedar_url: 'https://www.sedarplus.ca/',
 }
@@ -246,8 +256,8 @@ export default async function ReportesPage() {
       id: e.id,
       fecha: e.fecha,
       tipo: e.tipo,
-      titulo: lang === 'es' ? e.titulo_es : e.titulo_en,
-      nota: lang === 'es' ? e.nota_es : e.nota_en,
+      titulo: lang === 'es' ? e.titulo_es : e.titulo_en || e.titulo_es || '',
+      nota: lang === 'es' ? e.nota_es : e.nota_en || e.nota_es,
     }))
   } catch {
     const s = await getCmsState()
@@ -257,6 +267,13 @@ export default async function ReportesPage() {
   if (hechos.length === 0) hechos = HECHOS_FALLBACK
   if (onVigentes.length === 0) onVigentes = ON_FALLBACK
   if (calEvents.length === 0) calEvents = CAL_FALLBACK
+  if (lang === 'en') {
+    calEvents = calEvents.map(event => ({
+      ...event,
+      titulo: event.titulo.replace(/^Resultados (Q[1-4] \d{4})$/, '$1 Results'),
+      nota: (event.nota === 'MD&A + estados trimestrales' || event.nota === 'MD&A + quarterly financials') ? 'MD&A + quarterly financial statements' : event.nota,
+    }))
+  }
 
   const meeting = meetings[0] ?? MEETING_FALLBACK
 
@@ -264,7 +281,7 @@ export default async function ReportesPage() {
     .filter(d => d.categoria === 'estma')
     .map(d => ({
       id: d.id,
-      title: lang === 'es' ? d.titulo_es || d.titulo_en : d.titulo_en || d.titulo_es,
+      title: lang === 'es' ? d.titulo_es || d.titulo_en : investorEnglish(d.titulo_es, d.titulo_en),
       periodo: d.periodo || (d.fecha ? d.fecha.slice(0, 4) : ''),
       entidad: d.entidad,
       url: d.url,
@@ -276,7 +293,7 @@ export default async function ReportesPage() {
     .slice(0, 12)
     .map(d => ({
       id: d.id,
-      title: lang === 'es' ? d.titulo_es || d.titulo_en : d.titulo_en || d.titulo_es,
+      title: lang === 'es' ? d.titulo_es || d.titulo_en : investorEnglish(d.titulo_es, d.titulo_en),
       periodo: d.periodo || (d.fecha ? d.fecha.slice(0, 7) : ''),
       entidad: d.entidad === 'CPI' ? 'CPI' : 'CPESA',
       url: d.url,
@@ -298,7 +315,7 @@ export default async function ReportesPage() {
             <div className="rep-photo">
               <Image
                 src="/inversores/reportes-hero.webp"
-                alt={lang === 'es' ? 'Bombas extractoras al atardecer en yacimiento' : 'Pump jacks at sunset in an oilfield'}
+                alt={lang === 'es' ? 'Bombas extractoras al atardecer en yacimiento' : "Pumping units at sunset in the field"}
                 fill
                 sizes="(max-width: 960px) 90vw, 684px"
                 className="rep-photo-img"
@@ -309,7 +326,7 @@ export default async function ReportesPage() {
               <p className="rep-eyebrow">CNV · AIF</p>
               <h1 className="rep-title">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Hechos relevantes</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Material facts</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Material events</span>
               </h1>
               <p className="rep-lede">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>
@@ -325,14 +342,14 @@ export default async function ReportesPage() {
                   .
                 </span>
                 <span className="lang-en" aria-hidden={lang !== 'en'}>
-                  Information filed by Crown Point Energía S.A. with the Argentine Securities Commission.
-                  Automatically updated from the{' '}
+                  Information filed by Crown Point Energía S.A. with the Argentine National Securities Commission (CNV).
+                  Updated automatically from the{' '}
                   <a
                     href="https://www.cnv.gov.ar/SitioWeb/Empresas/Empresa/30709346268"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    CNV AIF
+                    CNV Financial Information Highway (AIF)
                   </a>
                   .
                 </span>
@@ -342,7 +359,7 @@ export default async function ReportesPage() {
                   const inner = (
                     <>
                       <p className="rep-hecho-date">{fmtHechoDate(h.fecha, lang)}</p>
-                      <p className="rep-hecho-desc">{h.descripcion}</p>
+                      <p className="rep-hecho-desc">{lang === 'en' ? investorEnglish(h.descripcion) : h.descripcion}</p>
                     </>
                   )
                   const cls = `rep-hecho${i === 1 ? ' rep-hecho--active' : ''}`
@@ -370,7 +387,7 @@ export default async function ReportesPage() {
           </p>
           <h2 className="rep-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Obligaciones negociables activas</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>Outstanding notes</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>Outstanding corporate notes</span>
           </h2>
           <p className="rep-lede">
             <span className="lang-es" aria-hidden={lang !== 'es'}>
@@ -381,11 +398,11 @@ export default async function ReportesPage() {
               (afiliada de Fitch Ratings en Argentina). Programa global de emisión autorizado por CNV.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Ratings granted by{' '}
+              Ratings assigned by{' '}
               <a href="https://www.fixscr.com/emisor/view?type=emisor&id=4052" target="_blank" rel="noopener noreferrer">
                 FIX SCR
               </a>{' '}
-              (Fitch Ratings affiliate in Argentina). Global notes program authorized by the CNV.
+              (Fitch Ratings' affiliate in Argentina). Global issuance program authorized by the CNV.
             </span>
           </p>
 
@@ -393,7 +410,7 @@ export default async function ReportesPage() {
             <table className="rep-on-table">
               <caption className="sr-only">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Obligaciones negociables activas y calificaciones FIX SCR</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Outstanding notes and FIX SCR ratings</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Outstanding corporate notes and FIX SCR ratings</span>
               </caption>
               <thead>
                 <tr>
@@ -408,12 +425,12 @@ export default async function ReportesPage() {
               <tbody>
                 {onVigentes.map(on => (
                   <tr key={on.isin}>
-                    <td className="rep-on-instrumento">{formatOnConcepto(on.concepto)}</td>
-                    <td>{fmtOnDate(on.fecha)}</td>
+                    <td className="rep-on-instrumento">{lang === 'en' ? investorEnglish(formatOnConcepto(on.concepto)) : formatOnConcepto(on.concepto)}</td>
+                    <td>{lang === 'en' ? englishDate(on.fecha) : fmtOnDate(on.fecha)}</td>
                     <td>{on.isin}</td>
                     <td><span className="rep-on-rating">{on.rating}</span></td>
-                    <td>{on.perspectiva}</td>
-                    <td className="rep-on-accion">{on.accion}</td>
+                    <td>{lang === 'en' ? investorEnglish(on.perspectiva) : on.perspectiva}</td>
+                    <td className="rep-on-accion">{lang === 'en' ? investorEnglish(on.accion) : on.accion}</td>
                   </tr>
                 ))}
               </tbody>
@@ -430,11 +447,11 @@ export default async function ReportesPage() {
               Ver ficha completa en <span>fixscr.com →</span>
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              View full profile on <span>fixscr.com →</span>
+              View full rating report at <span>fixscr.com →</span>
             </span>
           </a>
 
-          <OnDocsSearch docs={onSearchDocs} lang={lang} />
+          <OnDocsSearch docs={lang === 'en' ? onSearchDocs.map(doc => ({ ...doc, title: investorEnglish(doc.title) })) : onSearchDocs} lang={lang} />
         </div>
       </section>
 
@@ -451,8 +468,7 @@ export default async function ReportesPage() {
               Crown Point Energy Inc. reporta sus pagos a gobiernos argentinos anualmente.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Reports of payments to governments under Canada’s Extractive Sector Transparency Measures Act (ESTMA).
-              Crown Point Energy Inc. reports its payments to Argentine governments annually.
+              Reports on payments to governments under Canada's Extractive Sector Transparency Measures Act (ESTMA). Crown Point Energy Inc. reports its payments to Argentine governments annually.
             </span>
           </p>
           <EstmaSearch docs={estma} lang={lang} />
@@ -479,7 +495,7 @@ export default async function ReportesPage() {
               con al menos 21 días de anticipación.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Information on upcoming Crown Point Energy Inc. meetings. Materials for each meeting are filed on{' '}
+              Information on upcoming meetings of Crown Point Energy Inc. Materials for each meeting are filed on{' '}
               <a href="https://www.sedarplus.ca/" target="_blank" rel="noopener noreferrer">
                 SEDAR+
               </a>{' '}
@@ -500,7 +516,9 @@ export default async function ReportesPage() {
                   <span className="lang-es" aria-hidden={lang !== 'es'}>Hora</span>
                   <span className="lang-en" aria-hidden={lang !== 'en'}>Time</span>
                 </p>
-                <p className="rep-agm-value">{meeting.hora_local || '—'}</p>
+                <p className="rep-agm-value">{lang === 'en' && meeting.hora_local && /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(meeting.hora_local)
+                    ? new Date('2000-01-01T' + meeting.hora_local + 'Z').toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).replace('AM', 'a.m.').replace('PM', 'p.m.')
+                    : meeting.hora_local || '—'}</p>
                 <p className="rep-agm-sub">
                   {lang === 'es' ? meeting.zona_es : meeting.zona_en}
                 </p>
@@ -508,7 +526,7 @@ export default async function ReportesPage() {
               <div>
                 <p className="rep-agm-label">
                   <span className="lang-es" aria-hidden={lang !== 'es'}>Lugar</span>
-                  <span className="lang-en" aria-hidden={lang !== 'en'}>Venue</span>
+                  <span className="lang-en" aria-hidden={lang !== 'en'}>Location</span>
                 </p>
                 <p className="rep-agm-value">
                   {lang === 'es' ? meeting.lugar_es : meeting.lugar_en}
@@ -568,15 +586,14 @@ export default async function ReportesPage() {
               en SEDAR+ con al menos 2 semanas de anticipación.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Tentative dates for quarterly results and corporate events. Subject to change — confirmation on SEDAR+
-              at least 2 weeks in advance.
+              Tentative dates for quarterly results and corporate events. Subject to change — confirmation on SEDAR+ at least two weeks in advance.
             </span>
           </p>
           <CalendarioCarousel events={calEvents} lang={lang} />
           <p style={{ marginTop: 28 }}>
             <Link href="/inversores" style={{ color: 'var(--cp-navy-deep)', fontSize: 16 }}>
               <span className="lang-es" aria-hidden={lang !== 'es'}>← Volver a Invertir</span>
-              <span className="lang-en" aria-hidden={lang !== 'en'}>← Back to Invest</span>
+              <span className="lang-en" aria-hidden={lang !== 'en'}>← Back to Investors</span>
             </Link>
           </p>
         </div>

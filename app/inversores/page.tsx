@@ -1,3 +1,4 @@
+import { investorEnglish, englishDate } from '@/lib/investor-english'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getCmsState } from '@/lib/cms'
@@ -10,10 +11,19 @@ import IrSubscribeForm from './IrSubscribeForm'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Inversores | Crown Point Energy (TSXV: CWV)',
   description: 'Resumen del inversor: tesis de inversión, reservas 2P, calificación crediticia y alertas IR. Crown Point Energy Inc. cotiza en TSXV: CWV.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Investors | Crown Point Energy (TSXV: CWV)",
+    description: "Investor overview: investment thesis, 2P reserves, credit rating and IR alerts. Crown Point Energy Inc. is listed on the TSXV under the symbol CWV.",
+  }
 }
 
 const FIX_MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
@@ -44,6 +54,8 @@ export default async function InversoresPage() {
 
   const f = s.fields
   const fe = s.fieldsEn
+  const cmsIntro = fe['page.inversores.lede']
+  const customIntro = cmsIntro?.startsWith('Crown Point Energy Inc. is a public company incorporated in Alberta, Canada and listed on the TSX Venture Exchange') ? undefined : cmsIntro
   const lang = await getEffectiveLang(s.lang as 'es' | 'en')
   const heroImg = f['hero.inversores.img'] || '/inversores/hero.webp'
 
@@ -89,9 +101,8 @@ export default async function InversoresPage() {
                 .replaceAll('Toronto Stock Exchange Venture', 'TSX Venture Exchange')}
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              {(fe['page.inversores.lede'] ||
-                'Crown Point Energía S.A. is an oil and gas company with international coverage operating in the Argentine market. Its holding company, Crown Point Energy Inc., trades on the TSX Venture Exchange (TSXV) under the symbol "CWV". The Company is incorporated in Canada and headquartered in Buenos Aires, Argentina.')
-                .replaceAll('Toronto Stock Exchange Venture', 'TSX Venture Exchange')}
+              {customIntro?.replace('international coverage', 'international reach').replace('trades on', 'is listed on').replace('Toronto Stock Exchange Venture', 'TSX Venture Exchange') ||
+                "Crown Point Energía S.A. is an oil and gas company with international reach operating in the Argentine market. Its holding company, Crown Point Energy Inc., is listed on the TSX Venture Exchange (TSXV) under the symbol \"CWV\". The Company is incorporated in Canada and headquartered in Buenos Aires, Argentina."}
             </span>
           </p>
         </div>
@@ -103,7 +114,7 @@ export default async function InversoresPage() {
             <div className="inv-photo">
               <Image
                 src="/inversores/motivos.webp"
-                alt={lang === 'es' ? 'Infraestructura de producción de Crown Point Energía' : 'Crown Point production infrastructure'}
+                alt={lang === 'es' ? 'Infraestructura de producción de Crown Point Energía' : 'Crown Point Energía production infrastructure'}
                 fill
                 sizes="(max-width: 960px) 90vw, 684px"
                 className="inv-photo-img"
@@ -116,7 +127,7 @@ export default async function InversoresPage() {
               </p>
               <h2 className="inv-title">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Tres motivos para mirar Crown Point Energía</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Three reasons to look at Crown Point</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Three reasons to consider Crown Point Energía</span>
               </h2>
 
               <div className="inv-metric">
@@ -132,7 +143,7 @@ export default async function InversoresPage() {
                   <span className="inv-metric-unit">{PRODUCTION_1Q2026.unit}</span>
                 </div>
                 <div className="inv-metric-meta">
-                  <span className="inv-pill">1Q 2026</span>
+                  <span className="inv-pill">{lang === 'en' ? 'Q1 2026' : '1Q 2026'}</span>
                   <p className="inv-metric-note">
                     <span className="lang-es" aria-hidden={lang !== 'es'}>
                       {PRODUCTION_1Q2026.oilPct}% líquidos · {PRODUCTION_1Q2026.gasPct}% gas · Producción
@@ -157,7 +168,7 @@ export default async function InversoresPage() {
                   <span className="inv-metric-unit">/boe</span>
                 </div>
                 <div className="inv-metric-meta">
-                  <span className="inv-pill">1Q 2026</span>
+                  <span className="inv-pill">{lang === 'en' ? 'Q1 2026' : '1Q 2026'}</span>
                   <p className="inv-metric-note">
                     <span className="lang-es" aria-hidden={lang !== 'es'}>Opex total</span>
                     <span className="lang-en" aria-hidden={lang !== 'en'}>Total opex</span>
@@ -222,7 +233,7 @@ export default async function InversoresPage() {
                     <td>
                       <span className="lang-es" aria-hidden={lang !== 'es'}>{r.category}</span>
                       <span className="lang-en" aria-hidden={lang !== 'en'}>
-                        {r.category === 'Total Probadas' ? 'Total Proved' : r.category === 'Total Probables' ? 'Total Probable' : r.category}
+                        {r.category === 'Total Probadas' ? 'Total Proved' : r.category === 'Total Probables' ? 'Total Probable' : r.category === 'Total 2P' ? 'Total Proved + Probable (2P)' : r.category}
                       </span>
                     </td>
                     <td className="num">
@@ -243,7 +254,7 @@ export default async function InversoresPage() {
                 Bruto = participación de trabajo bruta; Neto = porción correspondiente a Crown Point Energía después de regalías.
               </span>
               <span className="lang-en" aria-hidden={lang !== 'en'}>
-                Certified as of 31/12/2025 under NI 51-101. Volumes in MMboe. Gross = working interest before royalties; Net = Crown Point share after royalties.
+                Certified as at December 31, 2025, in accordance with NI 51-101. Volumes in MMboe (millions of barrels of oil equivalent). Gross = gross working interest; Net = Crown Point Energía's share after royalties.
               </span>
             </p>
           </div>
@@ -257,7 +268,7 @@ export default async function InversoresPage() {
               “Ocho concesiones en tres cuencas — diversificación geológica real en un solo país.”
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              “Eight concessions across three basins — real geological diversification in a single country.”
+              “Eight concessions across three basins — genuine geological diversification within a single country.”
             </span>
           </blockquote>
           <cite>
@@ -266,8 +277,8 @@ export default async function InversoresPage() {
               <Link href="/inversores/financieros">Estados financieros</Link>.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Unaudited management figures based on CPE Inc. financial statements. See{' '}
-              <Link href="/inversores/financieros">Financial statements</Link> for detail.
+              Unaudited management figures based on the financial statements of CPE Inc. For details, see{' '}
+              <Link href="/inversores/financieros">Financial Statements</Link>.
             </span>
           </cite>
         </div>
@@ -297,18 +308,18 @@ export default async function InversoresPage() {
                 </div>
                 <div className="lang-en" aria-hidden={lang !== 'en'}>
                   <p>
-                    Reserves certified under NI 51-101 (a Canadian regulation), energy supply contracts in USD and indexed local currency, and a team with 20+ years of upstream experience.
+                    Reserves certified under NI 51-101 (Canadian standard), energy supply contracts in US dollars and in inflation-indexed local currency, and a team with more than 20 years of upstream experience.
                   </p>
-                  <p className="inv-valor-heading">Diversified base production</p>
-                  <p>A balanced mix of oil, natural gas, and NGLs across five blocks and three basins.</p>
+                  <p className="inv-valor-heading">Diversified production base</p>
+                  <p>A balanced mix of crude oil, natural gas and NGLs across five blocks and three basins.</p>
                   <p className="inv-valor-heading">Growth pipeline</p>
-                  <p>A 12-well plan for 2026–2027 focused on low-breakeven oil and gas.</p>
+                  <p>A 12-well program for 2026–2027 focused on low-breakeven crude oil and gas.</p>
                 </div>
               </div>
               <div className="inv-ctas">
                 <Link href="/inversores/reportes" className="inv-btn inv-btn--solid">
                   <span className="lang-es" aria-hidden={lang !== 'es'}>Ver resumen completo</span>
-                  <span className="lang-en" aria-hidden={lang !== 'en'}>View full summary</span>
+                  <span className="lang-en" aria-hidden={lang !== 'en'}>View full overview</span>
                 </Link>
                 <Link href="/inversores/financieros" className="inv-btn inv-btn--ghost">
                   <span className="lang-es" aria-hidden={lang !== 'es'}>Últimos estados financieros</span>
@@ -319,7 +330,7 @@ export default async function InversoresPage() {
             <div className="inv-photo">
               <Image
                 src="/inversores/valor.webp"
-                alt={lang === 'es' ? 'Activos y operaciones de campo de Crown Point Energía' : 'Crown Point field assets and operations'}
+                alt={lang === 'es' ? 'Activos y operaciones de campo de Crown Point Energía' : 'Crown Point Energía assets and field operations'}
                 fill
                 sizes="(max-width: 960px) 90vw, 684px"
                 className="inv-photo-img inv-photo-img--center"
@@ -344,7 +355,7 @@ export default async function InversoresPage() {
               Calificación otorgada por FIX SCR (afiliada de Fitch Ratings en Argentina) sobre obligaciones de largo plazo.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Rating granted by FIX SCR (Fitch Ratings affiliate in Argentina) on long-term obligations.
+              Rating assigned by FIX SCR (Fitch Ratings' affiliate in Argentina) to long-term obligations.
             </span>
           </p>
           <table className="inv-credit-table">
@@ -363,11 +374,11 @@ export default async function InversoresPage() {
             </thead>
             <tbody>
               <tr>
-                <td>{fmtFixDate(credit.fecha)}</td>
-                <td>{credit.plazo.replace('Largo Plazo', 'Largo plazo')}</td>
+                <td>{lang === 'en' ? englishDate(credit.fecha) : fmtFixDate(credit.fecha)}</td>
+                <td>{lang === 'en' ? investorEnglish(credit.plazo) : credit.plazo.replace('Largo Plazo', 'Largo plazo')}</td>
                 <td><span className="inv-credit-rating">{credit.rating}</span></td>
-                <td>{credit.perspectiva}</td>
-                <td>{credit.accion}</td>
+                <td>{lang === 'en' ? investorEnglish(credit.perspectiva) : credit.perspectiva}</td>
+                <td>{lang === 'en' ? investorEnglish(credit.accion) : credit.accion}</td>
               </tr>
             </tbody>
           </table>
@@ -381,7 +392,7 @@ export default async function InversoresPage() {
               Ver ficha completa en <span className="inv-credit-link-accent">fixscr.com →</span>
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              View full profile on <span className="inv-credit-link-accent">fixscr.com →</span>
+              View full rating report at <span className="inv-credit-link-accent">fixscr.com →</span>
             </span>
           </a>
         </div>
@@ -397,14 +408,14 @@ export default async function InversoresPage() {
               </p>
               <h2 className="inv-subscribe-title">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Información actualizada</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Stay up to date</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Stay informed</span>
               </h2>
               <p className="inv-subscribe-lede">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>
                   Suscribite a nuestra lista de IR para recibir comunicados de prensa, resultados trimestrales y eventos relevantes en tu casilla de correo.
                 </span>
                 <span className="lang-en" aria-hidden={lang !== 'en'}>
-                  Subscribe to our IR list to receive press releases, quarterly results and relevant events in your inbox.
+                  Subscribe to the IR mailing list to receive press releases, quarterly results and material events by email.
                 </span>
               </p>
             </div>

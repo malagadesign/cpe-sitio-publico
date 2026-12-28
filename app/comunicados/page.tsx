@@ -30,7 +30,7 @@ export default async function ComunicadosPage() {
           <div className="crumbs">
             <Link href="/"><span className="lang-es" aria-hidden={lang !== 'es'}>Inicio</span><span className="lang-en" aria-hidden={lang !== 'en'}>Home</span></Link>
             <span>/</span>
-            <Link href="/inversores"><span className="lang-es" aria-hidden={lang !== 'es'}>Invertir</span><span className="lang-en" aria-hidden={lang !== 'en'}>Invest</span></Link>
+            <Link href="/inversores"><span className="lang-es" aria-hidden={lang !== 'es'}>Invertir</span><span className="lang-en" aria-hidden={lang !== 'en'}>Investors</span></Link>
             <span>/</span>
             <span><span className="lang-es" aria-hidden={lang !== 'es'}>Comunicados</span><span className="lang-en" aria-hidden={lang !== 'en'}>Press releases</span></span>
           </div>

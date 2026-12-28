@@ -19,7 +19,7 @@ export default function BasinsCard({
   const [active, setActive] = useState(0)
 
   return (
-    <section className="basins-card-section" aria-label="Cuencas de operación" data-cpe-section="basinsStrip">
+    <section className="basins-card-section" aria-label={lang === 'es' ? 'Cuencas de operación' : "Operating basins"} data-cpe-section="basinsStrip">
       <div className="container">
         <div className="basins-card">
           <div className="basins-card-bar">
@@ -50,7 +50,7 @@ export default function BasinsCard({
           <div className="basins-card-media">
             <Image
               src={imageSrc}
-              alt={lang === 'es' ? 'Operaciones en cuencas productoras' : 'Operations across producing basins'}
+              alt={lang === 'es' ? 'Operaciones en cuencas productoras' : 'Operations in producing basins'}
               fill
               sizes="(max-width: 1200px) 100vw, 1373px"
               style={{ objectFit: 'cover', objectPosition: 'center 18%' }}

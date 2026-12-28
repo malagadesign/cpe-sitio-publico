@@ -41,8 +41,8 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               Empresa argentina con más de 20 años de trayectoria dedicada a la exploración y producción de petróleo y gas en yacimientos convencionales maduros.
             </p>
             <p className="lang-en" aria-hidden={lang !== 'en'}>
-              <strong>Crown Point Energy Inc.</strong>{' '}
-              Argentine company with more than 20 years of experience in exploration and production of oil and gas in mature conventional fields.
+              <strong>Crown Point Energía S.A.</strong>{' '}
+              An Argentine company with more than 20 years of experience in the exploration and production of oil and gas from mature conventional fields.
             </p>
           </div>
 
@@ -50,13 +50,13 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <h5><span className="lang-es" aria-hidden={lang !== 'es'}>Compañía</span><span className="lang-en" aria-hidden={lang !== 'en'}>Company</span></h5>
             <ul>
               <li><Link href="/operaciones"><span className="lang-es" aria-hidden={lang !== 'es'}>Operaciones</span><span className="lang-en" aria-hidden={lang !== 'en'}>Operations</span></Link></li>
-              <li><a href="https://crown-point-energia.vercel.app/portal/login" target="_blank" rel="noopener noreferrer"><span className="lang-es" aria-hidden={lang !== 'es'}>Portal de inversores</span><span className="lang-en" aria-hidden={lang !== 'en'}>Investor portal</span></a></li>
+              <li><a href="https://crown-point-energia.vercel.app/portal/login" target="_blank" rel="noopener noreferrer"><span className="lang-es" aria-hidden={lang !== 'es'}>Portal de inversores</span><span className="lang-en" aria-hidden={lang !== 'en'}>Investor Portal</span></a></li>
               <li><Link href="/contacto"><span className="lang-es" aria-hidden={lang !== 'es'}>Contacto</span><span className="lang-en" aria-hidden={lang !== 'en'}>Contact</span></Link></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h5><span className="lang-es" aria-hidden={lang !== 'es'}>Los yacimientos</span><span className="lang-en" aria-hidden={lang !== 'en'}>The fields</span></h5>
+            <h5><span className="lang-es" aria-hidden={lang !== 'es'}>Los yacimientos</span><span className="lang-en" aria-hidden={lang !== 'en'}>Our fields</span></h5>
             <ul>
               <li><Link href="/operaciones#cerro">Cerro de Los Leones</Link></li>
               <li><Link href="/operaciones#tordillo">El Tordillo · La Tapera · Puesto Quiroga</Link></li>
@@ -66,13 +66,13 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           </div>
 
           <div className="footer-col">
-            <h5><Link href="/inversores" className="footer-col-heading-link"><span className="lang-es" aria-hidden={lang !== 'es'}>Invertir</span><span className="lang-en" aria-hidden={lang !== 'en'}>Invest</span></Link></h5>
+            <h5><Link href="/inversores" className="footer-col-heading-link"><span className="lang-es" aria-hidden={lang !== 'es'}>Invertir</span><span className="lang-en" aria-hidden={lang !== 'en'}>Investors</span></Link></h5>
             <ul>
               <li><Link href="/inversores/reportes"><span className="lang-es" aria-hidden={lang !== 'es'}>Reportes</span><span className="lang-en" aria-hidden={lang !== 'en'}>Reports</span></Link></li>
-              <li><Link href="/inversores/financieros"><span className="lang-es" aria-hidden={lang !== 'es'}>Estados financieros</span><span className="lang-en" aria-hidden={lang !== 'en'}>Financial statements</span></Link></li>
-              <li><Link href="/inversores/asambleas"><span className="lang-es" aria-hidden={lang !== 'es'}>Asambleas</span><span className="lang-en" aria-hidden={lang !== 'en'}>Meetings</span></Link></li>
-              <li><Link href="/inversores/gobierno"><span className="lang-es" aria-hidden={lang !== 'es'}>Gobierno corporativo</span><span className="lang-en" aria-hidden={lang !== 'en'}>Corporate governance</span></Link></li>
-              <li><Link href="/inversores/directorios"><span className="lang-es" aria-hidden={lang !== 'es'}>Directorios</span><span className="lang-en" aria-hidden={lang !== 'en'}>Boards</span></Link></li>
+              <li><Link href="/inversores/financieros"><span className="lang-es" aria-hidden={lang !== 'es'}>Estados financieros</span><span className="lang-en" aria-hidden={lang !== 'en'}>Financial Statements</span></Link></li>
+              <li><Link href="/inversores/asambleas"><span className="lang-es" aria-hidden={lang !== 'es'}>Asambleas</span><span className="lang-en" aria-hidden={lang !== 'en'}>Shareholder Meetings</span></Link></li>
+              <li><Link href="/inversores/gobierno"><span className="lang-es" aria-hidden={lang !== 'es'}>Gobierno corporativo</span><span className="lang-en" aria-hidden={lang !== 'en'}>Corporate Governance</span></Link></li>
+              <li><Link href="/inversores/directorios"><span className="lang-es" aria-hidden={lang !== 'es'}>Directorios</span><span className="lang-en" aria-hidden={lang !== 'en'}>Boards of Directors</span></Link></li>
               <li><Link href="/inversores/estrategia"><span className="lang-es" aria-hidden={lang !== 'es'}>Estrategia</span><span className="lang-en" aria-hidden={lang !== 'en'}>Strategy</span></Link></li>
             </ul>
           </div>
@@ -80,7 +80,7 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           <div className="footer-col">
             <h5><span className="lang-es" aria-hidden={lang !== 'es'}>Contacto directo</span><span className="lang-en" aria-hidden={lang !== 'en'}>Direct contact</span></h5>
             <ul>
-              <li>Godoy Cruz 2769, Piso&nbsp;4</li>
+              <li>{lang === 'es' ? 'Godoy Cruz 2769, Piso\u00a04' : "Godoy Cruz 2769, 4th Floor"}</li>
               <li>C1425FQK, Buenos Aires</li>
               <li><ObfuscatedEmail user="ir" domain="crownpointenergy.com" /></li>
               <li>+54 11-5032-5600</li>
@@ -127,15 +127,15 @@ export default function Footer({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             <nav className="footer-legal-links" aria-label={lang === 'es' ? 'Enlaces legales' : 'Legal links'}>
               <Link href="/legal/terminos">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Términos y condiciones</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Terms and conditions</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Terms and Conditions</span>
               </Link>
               <Link href="/legal/privacidad">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Privacidad y cookies</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Privacy and cookies</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Privacy and Cookies</span>
               </Link>
               <Link href="/legal/avisos">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Avisos legales</span>
-                <span className="lang-en" aria-hidden={lang !== 'en'}>Legal notices</span>
+                <span className="lang-en" aria-hidden={lang !== 'en'}>Legal Notices</span>
               </Link>
               <Link href="/legal/accesibilidad">
                 <span className="lang-es" aria-hidden={lang !== 'es'}>Accesibilidad</span>

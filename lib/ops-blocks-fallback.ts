@@ -10,7 +10,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     eyebrow: '01 · Golfo San Jorge · Chubut',
     titulo: 'El Tordillo · La Tapera · Puesto Quiroga',
     lede_es: 'El bloque productivo más grande de la compañía. Opera con el 95% del working interest.',
-    lede_en: "The company's largest producing block. Operates with a 95% working interest.",
+    lede_en: "The Company's largest producing block, operated with a 95% working interest.",
     card_title_es: 'Producción consolidada',
     card_title_en: 'Consolidated production',
     chips: ['95 % WI', 'Operador', 'Petróleo & Gas'],
@@ -19,16 +19,16 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
       'Producción 1Q 2026: 4.164 bbl/d de petróleo y 3.451 Mcf/d de gas natural (4.739 boe/d totales). Cuenta con 264 pozos activos y 88 pozos inyectores. La concesión vence el 14/11/2027 con extensión acordada por 20 años (hasta noviembre de 2047).',
     ],
     body_en: [
-      'Three concessions operated by Crown Point Energía S.A.: El Tordillo, La Tapera and Puesto Quiroga, in Chubut province, northern flank of the San Jorge Gulf Basin. Total net area of 430 km².',
-      'Q1 2026 production: 4.164 bbl/d of oil and 3.451 Mcf/d of natural gas (4.739 boe/d total). The block has 264 active producers and 88 injector wells. Concession expires 14/11/2027 with an agreed 20-year extension (to November 2047).',
+      "Three concessions operated by Crown Point Energía S.A. — El Tordillo, La Tapera and Puesto Quiroga — in the Province of Chubut, on the northern flank of the Cuenca del Golfo San Jorge. Total area of 430 km² net.",
+      "Q1 2026 production: 4,164 bbl/d of oil and 3,451 Mcf/d of natural gas (4,739 boe/d in total). The block has 264 active wells and 88 injection wells. The concession expires on November 14, 2027, with an agreed 20-year extension (to November 2047).",
     ],
     stats: [
       { label_es: 'Producción petróleo', label_en: 'Oil production', val: '4.164 bbl/d' },
       { label_es: 'Producción gas', label_en: 'Gas production', val: '3.451 Mcf/d' },
       { label_es: 'Producción total', label_en: 'Total production', val: '4.739 boe/d' },
       { label_es: 'Pozos activos', label_en: 'Active wells', val: '264' },
-      { label_es: 'Pozos inyectores', label_en: 'Injector wells', val: '88' },
-      { label_es: 'Superficie', label_en: 'Acreage', val: '113.325 acres · 430 km²' },
+      { label_es: 'Pozos inyectores', label_en: 'Injection wells', val: '88' },
+      { label_es: 'Superficie', label_en: 'Area', val: '113.325 acres · 430 km²' },
       { label_es: 'Vencimiento', label_en: 'Expiry', val: 'Nov 2047 (ext.)' },
     ],
     map_stats: [],
@@ -43,8 +43,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     titulo: 'Piedra Clavada · Koluel Kaike',
     lede_es:
       'Concesión de explotación operada al 100% en la Cuenca del Golfo San Jorge, provincia de Santa Cruz. Crown Point Energía busca aumentar la producción mediante perforaciones, workovers y optimización de instalaciones.',
-    lede_en:
-      '100%-operated exploitation concession in the San Jorge Basin, Santa Cruz province. Crown Point aims to grow production through drilling, workovers and facilities optimisation.',
+    lede_en: "Production concession operated at 100% in the Cuenca del Golfo San Jorge, Province of Santa Cruz. Crown Point Energía seeks to increase production through drilling, workovers and facility optimization.",
     card_title_es: 'Activo de crecimiento',
     card_title_en: 'Growth asset',
     chips: ['100% Operador', 'Petróleo pesado'],
@@ -53,14 +52,14 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
       'Producción 1Q 2026: 2.568 bbl/d de petróleo. El bloque cuenta con 403 pozos productores activos y 143 pozos inyectores.',
     ],
     body_en: [
-      'Crown Point holds an operated interest in the Piedra Clavada Koluel Kaike Exploitation Concession, totaling 71.660 net acres in the San Jorge Basin. Strategy targets production growth through drilling, workovers and facilities optimisation.',
-      'Q1 2026 production: 2.568 bbl/d of oil. The block has 403 active producers and 143 injector wells.',
+      "Crown Point Energía holds an operated interest in the Piedra Clavada Koluel Kaike Production Concession, representing a total of 71,660 net acres in the Cuenca del Golfo San Jorge. Crown Point Energía's strategy is to increase production through drilling, well workovers and facility optimization.",
+      "Q1 2026 production: 2,568 bbl/d of oil. The block has 403 active producing wells and 143 injection wells.",
     ],
     stats: [
       { label_es: 'Producción petróleo', label_en: 'Oil production', val: '2.568 bbl/d' },
       { label_es: 'Pozos activos', label_en: 'Active wells', val: '403' },
-      { label_es: 'Pozos inyectores', label_en: 'Injector wells', val: '143' },
-      { label_es: 'Superficie', label_en: 'Acreage', val: '71.660 acres · 290 km²' },
+      { label_es: 'Pozos inyectores', label_en: 'Injection wells', val: '143' },
+      { label_es: 'Superficie', label_en: 'Area', val: '71.660 acres · 290 km²' },
       { label_es: 'Calidad de crudo', label_en: 'Crude quality', val: '21° API' },
       { label_es: 'Vencimiento', label_en: 'Expiry', val: '2049' },
     ],
@@ -76,8 +75,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     titulo: 'Chañares Herrados / PPCO',
     lede_es:
       'Dos concesiones productivas contiguas en el centro de Mendoza — Chañares Herrados (petróleo mediano, 31.94° API) y Puesto Pozo Cercado Oriental (crudo liviano, 33.7° API). Crown Point Energía participa con el 50% del working interest en ambas; el operador es Tango Energy Argentina S.A.',
-    lede_en:
-      'Two contiguous producing concessions in central Mendoza — Chañares Herrados (medium oil, 31.94° API) and Puesto Pozo Cercado Oriental (light crude, 33.7° API). Crown Point holds a 50% working interest in both; operator is Tango Energy Argentina S.A.',
+    lede_en: "Two contiguous producing concessions in central Mendoza — Chañares Herrados (medium crude, 31.94° API) and Puesto Pozo Cercado Oriental (light crude, 33.7° API). Crown Point Energía holds a 50% working interest in both; the operator is Tango Energy Argentina S.A.",
     card_title_es: 'Producción consolidada',
     card_title_en: 'Consolidated production',
     chips: ['2 concesiones', '50% WI', 'Petróleo', 'Joint Venture · Tango Energy Argentina'],
@@ -86,14 +84,14 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
       'Producción 1Q 2026: 482 bbl/d de petróleo. El programa de workover 2026 contempla la intervención de pozos productores con un objetivo de incremento de producción.',
     ],
     body_en: [
-      'Crown Point holds working interest in this Cuyana Basin block in Mendoza province. Operator is Tango Energy Argentina S.A. The block produces 31.94° API medium oil with infrastructure tied into the Allanito–Luján de Cuyo pipeline.',
-      'Q1 2026 production: 482 bbl/d of oil. The 2026 workover program targets producer wells to lift output.',
+      "Crown Point Energía holds a working interest in this block, located in the Cuenca Cuyana, Province of Mendoza. The operator is Tango Energy Argentina S.A. The block produces 31.94° API medium crude, with infrastructure connected to the Allanito–Luján de Cuyo oil pipeline.",
+      "Q1 2026 production: 482 bbl/d of oil. The 2026 workover program provides for interventions on producing wells, with the objective of increasing production.",
     ],
     stats: [
       { label_es: 'Producción petróleo (consolidada)', label_en: 'Oil production (consolidated)', val: '482 bbl/d' },
       { label_es: 'Pozos activos', label_en: 'Active wells', val: '39' },
-      { label_es: 'Pozos inyectores', label_en: 'Injector wells', val: '4' },
-      { label_es: 'Participación', label_en: 'Working interest', val: 'WI 50%' },
+      { label_es: 'Pozos inyectores', label_en: 'Injection wells', val: '4' },
+      { label_es: 'Participación', label_en: 'Interest', val: 'WI 50%' },
       { label_es: 'Operador', label_en: 'Operator', val: 'Tango Energy Argentina S.A.' },
       { label_es: 'Calidad de crudo (consolidada)', label_en: 'Crude quality (consolidated)', val: '32.82° API' },
       { label_es: 'Provincia', label_en: 'Province', val: 'Mendoza' },
@@ -110,8 +108,7 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     titulo: 'Cerro de Los Leones',
     lede_es:
       'Bloque exploratorio de 101.208 acres en el norte de la Cuenca Neuquina, provincia de Mendoza, con potencial convencional y no convencional.',
-    lede_en:
-      '101.208-acre exploration block in the northern Neuquén Basin, Mendoza province, with both conventional and unconventional potential.',
+    lede_en: "A 101,208-acre exploration block in the northern Cuenca Neuquina, Province of Mendoza, with conventional and unconventional potential.",
     card_title_es: 'Estructura del bloque',
     card_title_en: 'Block structure',
     chips: ['100% Operador', 'Exploratorio'],
@@ -119,10 +116,10 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
       'El permiso CLL fue prorrogado hasta el 18 de mayo de 2027. La estrategia apunta a madurar prospectos convencionales en el flanco norte de Vaca Muerta.',
     ],
     body_en: [
-      'The CLL Permit was extended until May 18, 2027. Strategy focuses on maturing conventional prospects on the northern flank of Vaca Muerta.',
+      "The CLL exploration permit has been extended until May 18, 2027. The strategy is to mature conventional prospects on the northern flank of Vaca Muerta.",
     ],
     stats: [
-      { label_es: 'Superficie', label_en: 'Acreage', val: '101.208 acres' },
+      { label_es: 'Superficie', label_en: 'Area', val: '101.208 acres' },
       { label_es: 'Profundidad objetivo', label_en: 'Target depth', val: '2.800–3.600 m' },
       { label_es: 'Permiso de prórroga', label_en: 'Permit extension', val: 'mayo 2027', val_en: 'May 2027' },
       { label_es: 'Provincia', label_en: 'Province', val: 'Mendoza' },
@@ -131,3 +128,30 @@ export const OPS_BLOCKS_FALLBACK: OperationsBlock[] = [
     activo: true,
   },
 ]
+
+// Match the original copy so a subsequent CMS update keeps its own figures.
+export function englishBlock(block: OperationsBlock): OperationsBlock {
+  const reference = OPS_BLOCKS_FALLBACK.find(row => row.slug === block.slug)
+  if (!reference) return block
+  const normalize = (text: string) => text.trim().replace(/\s+/g, ' ').replaceAll('crudo mediano', 'petróleo mediano')
+  const same = (a: string, b: string) => !!a && !!b && normalize(a) === normalize(b)
+  return {
+    ...block,
+    lede_en: same(block.lede_es, reference.lede_es) ? reference.lede_en : block.lede_en,
+    body_en: (block.body_es || []).map((paragraph, i) =>
+      same(paragraph, reference.body_es[i]) ? reference.body_en[i] : block.body_en?.[i] || paragraph
+    ).concat((block.body_en || []).slice(block.body_es?.length || 0)),
+    stats: (block.stats || []).map(stat => {
+      const row = reference.stats.find(item => item.label_es === stat.label_es)
+      return {
+        ...stat,
+        label_en: row?.label_en || stat.label_en,
+        val_en: (stat.val_en || stat.val)
+          .replace(/(\d)\.(?=\d{3}(?:\D|$))/g, '$1,')
+          .replace('Nov 2047 (ext.)', 'Nov 2047 (extended)')
+          .replace('WI 50%', '50% WI')
+          .replace('mayo 2027', 'May 2027'),
+      }
+    }),
+  }
+}

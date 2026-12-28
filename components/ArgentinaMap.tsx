@@ -29,7 +29,7 @@ function ny(y: number) {
   return y - VB.y
 }
 
-export default function ArgentinaMap({ className, style }: { className?: string; style?: CSSProperties }) {
+export default function ArgentinaMap({ lang, className, style }: { lang?: 'es' | 'en'; className?: string; style?: CSSProperties }) {
   return (
     <svg
       viewBox={`0 0 ${VB.w} ${VB.h}`}
@@ -37,7 +37,7 @@ export default function ArgentinaMap({ className, style }: { className?: string;
       preserveAspectRatio="xMidYMid meet"
       className={`ar-map ar-map--figma${className ? ` ${className}` : ''}`}
       role="img"
-      aria-label="Mapa de Argentina con bloques operativos de Crown Point Energy"
+      aria-label={lang === 'es' ? 'Mapa de Argentina con bloques operativos de Crown Point Energy' : "Map of Crown Point Energy operations in Argentina"}
       style={style}
     >
       {/* Provincial outline — exact Figma Group 14 */}
@@ -48,12 +48,12 @@ export default function ArgentinaMap({ className, style }: { className?: string;
       {/* REFERENCIAS */}
       <g className="ar-legend" aria-hidden="true">
         <text x={nx(1034.2)} y={ny(1768.066)} className="ar-legend-title" dominantBaseline="text-before-edge">
-          REFERENCIAS
+          {lang === 'en' ? 'MAP REFERENCE' : 'REFERENCIAS'}
         </text>
 
         <circle cx={nx(1032.711) + 5.634} cy={ny(1804.047) + 5.634} r={5.634} fill={COLORS.neuquinaNorte} />
         <text x={nx(1050.52)} y={ny(1798.023)} className="ar-legend-text" dominantBaseline="text-before-edge">
-          Neuquina Norte
+          {lang === 'en' ? 'Northern Neuquina' : 'Neuquina Norte'}
         </text>
 
         <circle cx={nx(1032.711) + 5.634} cy={ny(1827.195) + 5.634} r={5.634} fill={COLORS.cuyana} />

@@ -69,7 +69,7 @@ function fontClassesFor(direction: string) {
   return base.join(' ')
 }
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   metadataBase: new URL('https://crownpointenergy.com'),
   title: 'Crown Point Energy — TSXV: CWV',
   description: 'Empresa argentina de petróleo y gas. Operamos en tres cuencas con producción propia, listada en TSXV: CWV.',
@@ -106,6 +106,18 @@ export const metadata: Metadata = {
   other: {
     'mobile-web-app-capable': 'yes',
   },
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const state = await getCmsState()
+  if (getEffectiveLang(state.lang) === 'es') return defaultMetadata
+  const description = "Argentine oil and gas company operating in three basins with its own production, listed on the TSXV under the symbol CWV."
+  return {
+    ...defaultMetadata,
+    description,
+    openGraph: { ...defaultMetadata.openGraph, description, locale: 'en_CA' },
+    twitter: { ...defaultMetadata.twitter, description },
+  }
 }
 
 export const viewport: Viewport = {
@@ -195,7 +207,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {showSiteChrome && <Footer lang={lang} />}
         <CpeAdapter state={{ ...state, lang }} />
         <RevealObserver />
-        {showSiteChrome && <FloatingAccess />}
+        {showSiteChrome && <FloatingAccess lang={lang} />}
         {showSiteChrome && <CookieBanner lang={lang} />}
       </body>
     </html>

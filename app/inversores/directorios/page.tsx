@@ -1,3 +1,4 @@
+import { investorEnglish } from '@/lib/investor-english'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getCmsState } from '@/lib/cms'
@@ -7,11 +8,20 @@ import PeopleAccordion, { type PersonRow } from './PeopleAccordion'
 
 export const revalidate = 60
 
-export const metadata = {
+const esMetadata = {
   title: 'Directorios | Inversores | Crown Point Energy',
   description:
     'Equipo ejecutivo y directorios de Crown Point Energía S.A. y Crown Point Energy Inc.',
   alternates: { canonical: 'https://crownpointenergy.com/inversores/directorios' },
+}
+
+export async function generateMetadata() {
+  if (getEffectiveLang((await getCmsState()).lang) === 'es') return esMetadata
+  return {
+    ...esMetadata,
+    title: "Boards of Directors | Investors | Crown Point Energy",
+    description: "Executive team and boards of directors of Crown Point Energía S.A. and Crown Point Energy Inc.",
+  }
 }
 
 const EXEC_FALLBACK: PersonRow[] = [
@@ -62,11 +72,10 @@ const PERSON_FIX: Record<string, { name?: string; role?: string }> = {
 
 function presentPerson(p: PersonRow, lang: 'es' | 'en'): PersonRow {
   const fix = PERSON_FIX[p.name.toLowerCase()]
-  if (!fix) return p
   return {
     ...p,
-    name: fix.name ?? p.name,
-    role: lang === 'es' && fix.role ? fix.role : p.role,
+    name: fix?.name ?? p.name,
+    role: lang === 'en' ? investorEnglish(p.role) : fix?.role ?? p.role,
   }
 }
 
@@ -76,7 +85,7 @@ function mapMember(m: TeamMember, lang: 'es' | 'en'): PersonRow {
       ? m.cargo_board
       : lang === 'es'
         ? m.role_es || m.role_en
-        : m.role_en || m.role_es
+        : investorEnglish(m.role_es || '', m.role_en)
   return {
     id: m.id,
     name: m.name,
@@ -110,7 +119,7 @@ export default async function DirectoriosPage() {
         ...p,
         role:
           lang === 'en'
-            ? ({ Presidente: 'President', Vicepresidente: 'Vice President', CFO: 'CFO', 'Gerente General': 'General Manager' } as Record<string, string>)[p.role] || p.role
+            ? ({ Presidente: 'Chairman', Vicepresidente: 'Vice Chairman', CFO: 'CFO', 'Gerente General': 'General Manager' } as Record<string, string>)[p.role] || p.role
             : p.role,
       }))).map(p => presentPerson(p, lang))
 
@@ -162,14 +171,14 @@ export default async function DirectoriosPage() {
           <p className="dir-eyebrow">Crown Point Energía S.A.</p>
           <h2 id="dir-cpesa-heading" className="dir-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Directorio CPESA</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>CPESA Board</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>CPESA Board of Directors</span>
           </h2>
           <p className="dir-lede">
             <span className="lang-es" aria-hidden={lang !== 'es'}>
               Directorio y Comisión Fiscalizadora de la entidad operadora argentina.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              Board and statutory audit commission of the Argentine operating entity.
+              Board of Directors and Supervisory Committee of the Argentine operating entity.
             </span>
           </p>
           <PeopleAccordion people={cpesa} variant="board" lang={lang} />
@@ -183,7 +192,7 @@ export default async function DirectoriosPage() {
             alt={
               lang === 'es'
                 ? 'Ingenieros en sitio de operaciones de Crown Point Energía'
-                : 'Engineers at a Crown Point operations site'
+                : 'Engineers at a Crown Point Energía operations site'
             }
             width={1448}
             height={1086}
@@ -196,7 +205,7 @@ export default async function DirectoriosPage() {
         <div className="container">
           <h2 id="dir-cpi-heading" className="dir-title">
             <span className="lang-es" aria-hidden={lang !== 'es'}>Directorio CPE Inc.</span>
-            <span className="lang-en" aria-hidden={lang !== 'en'}>CPE Inc. Board</span>
+            <span className="lang-en" aria-hidden={lang !== 'en'}>CPE Inc. Board of Directors</span>
           </h2>
           <PeopleAccordion people={cpi} variant="board" lang={lang} />
         </div>
@@ -215,8 +224,7 @@ export default async function DirectoriosPage() {
               y las recomendaciones del TCFD.
             </span>
             <span className="lang-en" aria-hidden={lang !== 'en'}>
-              We report environmental, social and governance metrics under SASB criteria for upstream oil &amp; gas and
-              TCFD recommendations.
+              Environmental, social and governance metrics are reported under the SASB standard for Oil &amp; Gas – Exploration &amp; Production and the TCFD recommendations.
             </span>
           </p>
           <Link href="/esg" className="dir-esg-cta">
@@ -229,7 +237,7 @@ export default async function DirectoriosPage() {
               alt={
                 lang === 'es'
                   ? 'Equipo de perforación en operaciones de Crown Point Energía'
-                  : 'Drilling rig at Crown Point operations'
+                  : 'Drilling rig at Crown Point Energía operations'
               }
               width={1600}
               height={897}

@@ -67,7 +67,7 @@ export default function CommercialForm({ lang }: { lang: 'es' | 'en' }) {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
-      <HoneypotFields />
+      <HoneypotFields lang={lang} />
       {errMsg && (
         <div style={{ fontSize: 13, color: 'var(--cp-negative)', padding: '10px 14px', background: 'rgba(179,59,46,0.08)', borderRadius: 'var(--r-md)', marginBottom: 12 }}>
           {errMsg}
@@ -108,7 +108,7 @@ export default function CommercialForm({ lang }: { lang: 'es' | 'en' }) {
         </div>
         <div className="form-row">
           <label><span className="lang-es" aria-hidden={lang !== 'es'}>Volumen estimado</span><span className="lang-en" aria-hidden={lang !== 'en'}>Estimated volume</span></label>
-          <input type="text" name="volumen" placeholder="ej. 500 bbl/d / 1 MMcf/d" />
+          <input type="text" name="volumen" placeholder={lang === 'en' ? 'e.g. 500 bbl/d / 1 MMcf/d' : 'ej. 500 bbl/d / 1 MMcf/d'} />
         </div>
       </div>
 

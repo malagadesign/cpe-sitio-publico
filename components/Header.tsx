@@ -18,7 +18,7 @@ const NAV: {
   menu: MenuItem[] | MenuColumns | null
   cta?: boolean
 }[] = [
-  { key: 'somos', href: '/acerca', es: 'Somos', en: 'About', menu: null },
+  { key: 'somos', href: '/acerca', es: 'Somos', en: "About Us", menu: null },
   {
     key: 'operaciones', href: '/operaciones', es: 'Operaciones', en: 'Operations',
     menu: {
@@ -33,18 +33,18 @@ const NAV: {
     },
   },
   {
-    key: 'invertir', href: '/inversores', es: 'Invertir', en: 'Invest',
+    key: 'invertir', href: '/inversores', es: 'Invertir', en: "Investors",
     menu: {
       columns: [
         [
-          { href: '/inversores/reportes', es: 'Reportes', en: 'Reports' },
-          { href: '/inversores/financieros', es: 'Estados financieros', en: 'Financial statements' },
-          { href: '/inversores/asambleas', es: 'Asambleas', en: 'Meetings' },
+          { href: '/inversores/reportes', es: 'Reportes', en: "Reports" },
+          { href: '/inversores/financieros', es: 'Estados financieros', en: "Financial Statements" },
+          { href: '/inversores/asambleas', es: 'Asambleas', en: "Shareholder Meetings" },
         ],
         [
-          { href: '/inversores/gobierno', es: 'Gobierno corporativo', en: 'Corporate governance' },
-          { href: '/inversores/directorios', es: 'Directorios', en: 'Boards' },
-          { href: '/inversores/estrategia', es: 'Estrategia', en: 'Strategy' },
+          { href: '/inversores/gobierno', es: 'Gobierno corporativo', en: "Corporate Governance" },
+          { href: '/inversores/directorios', es: 'Directorios', en: "Boards of Directors" },
+          { href: '/inversores/estrategia', es: 'Estrategia', en: "Strategy" },
         ],
       ],
     },
@@ -55,14 +55,14 @@ const NAV: {
 
 const INGRESAR_MENU: MenuLink[] = [
   { href: '/portal', es: 'Intranet', en: 'Intranet' },
-  { href: '/portal', es: 'Personal', en: 'Personnel' },
+  { href: '/portal', es: 'Personal', en: "Employee Portal" },
   {
     href: 'https://portal-prd-wz-jjj48h3j.launchpad.cfapps.us10.hana.ondemand.com/site?siteId=46512124-2cbc-41d8-8d70-001d6718bd39#portal-display?sap-ui-app-id-hint=saas_approuter_crown.portal',
     es: 'Portal de proveedores',
-    en: 'Supplier portal',
+    en: "Supplier Portal",
     external: true,
   },
-  { href: '/biblioteca', es: 'Virtual Room', en: 'Virtual Room' },
+  { href: '/biblioteca', es: 'Virtual Room', en: "Virtual Data Room" },
 ]
 
 type Props = {
@@ -233,7 +233,7 @@ export default function Header({ lang }: Props) {
         </nav>
 
         <div className="header-utils">
-          <Link href="/buscar" className="header-search" aria-label="Buscar">
+          <Link href="/buscar" className="header-search" aria-label={lang === 'es' ? 'Buscar' : "SEARCH"}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />

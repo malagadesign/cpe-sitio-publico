@@ -1,5 +1,7 @@
 'use client'
 
+import { englishDate } from '@/lib/investor-english'
+
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 
@@ -40,7 +42,8 @@ const CAT_COLORS: Record<string, string> = {
   general:     'rgba(120,120,130,0.1)',
 }
 
-function fmtFecha(iso: string) {
+function fmtFecha(iso: string, lang: 'es' | 'en') {
+  if (lang === 'en') return englishDate(iso)
   const d = new Date(iso + 'T12:00:00Z')
   const day = String(d.getUTCDate()).padStart(2, '0')
   const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
@@ -62,7 +65,7 @@ export default function ComunicadosList({ initialData, lang }: { initialData: Co
   const filtered = initialData.filter(r => {
     const matchCat = cat === 'all' || r.tipo === cat
     const q = search.toLowerCase()
-    const matchSearch = !q || r.titulo_es.toLowerCase().includes(q) || r.titulo_en.toLowerCase().includes(q) || r.resumen_es.toLowerCase().includes(q)
+    const matchSearch = !q || r.titulo_es.toLowerCase().includes(q) || r.titulo_en?.toLowerCase().includes(q) || r.resumen_es?.toLowerCase().includes(q) || (lang === 'en' && r.resumen_en?.toLowerCase().includes(q))
     return matchCat && matchSearch
   })
 
@@ -131,7 +134,7 @@ export default function ComunicadosList({ initialData, lang }: { initialData: Co
               </div>
             ) : (
               <form className="press-subscribe-form" onSubmit={e => { e.preventDefault(); setSubscribed(true) }}>
-                <input type="email" required placeholder="correo@empresa.com" />
+                <input type="email" required placeholder={lang === 'en' ? 'email@example.com' : 'correo@empresa.com'} />
                 <button type="submit" className="btn btn-primary">
                   <span className="lang-es" aria-hidden={lang !== 'es'}>Suscribirme</span>
                   <span className="lang-en" aria-hidden={lang !== 'en'}>Subscribe</span>
@@ -144,7 +147,7 @@ export default function ComunicadosList({ initialData, lang }: { initialData: Co
             <div className="press-toolbar">
               <div className="search-wrap">
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.2" stroke="currentColor" strokeWidth="1.6"/><path d="m18 18-4.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
-                <input type="search" placeholder="Buscar comunicados…" value={search} onChange={e => setSearch(e.target.value)} />
+                <input type="search" placeholder={lang === 'en' ? 'Search press releases…' : 'Buscar comunicados…'} value={search} onChange={e => setSearch(e.target.value)} />
               </div>
               <div className="filter-row">
                 {CATS.filter(c => c.key === 'all' || initialData.some(d => d.tipo === c.key)).map(c => (
@@ -185,7 +188,7 @@ export default function ComunicadosList({ initialData, lang }: { initialData: Co
                               <span className="lang-es" aria-hidden={lang !== 'es'}>{catLabel.es}</span>
                               <span className="lang-en" aria-hidden={lang !== 'en'}>{catLabel.en}</span>
                             </span>
-                            <span className="press-card-date">{fmtFecha(item.fecha)}</span>
+                            <span className="press-card-date">{fmtFecha(item.fecha, lang)}</span>
                           </div>
                           <h3 className="press-card-title">
                             <span className="lang-es" aria-hidden={lang !== 'es'}>{item.titulo_es}</span>
@@ -289,7 +292,7 @@ export default function ComunicadosList({ initialData, lang }: { initialData: Co
                   className="press-subscribe-form"
                   onSubmit={e => { e.preventDefault(); setSubscribed(true) }}
                 >
-                  <input type="email" required placeholder="correo@empresa.com" />
+                  <input type="email" required placeholder={lang === 'en' ? 'email@example.com' : 'correo@empresa.com'} />
                   <button type="submit" className="btn btn-primary">
                     <span className="lang-es" aria-hidden={lang !== 'es'}>Suscribirme</span>
                     <span className="lang-en" aria-hidden={lang !== 'en'}>Subscribe</span>

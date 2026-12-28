@@ -72,7 +72,7 @@ export default function IrSubscribeForm({
   if (variant === 'figma') {
     return (
       <form className="inv-form" onSubmit={handleSubmit}>
-        <HoneypotFields />
+        <HoneypotFields lang={lang} />
         {errMsg && (
           <div style={{ gridColumn: '1 / -1', fontSize: 13, color: '#FF8A80' }}>{errMsg}</div>
         )}
@@ -92,7 +92,7 @@ export default function IrSubscribeForm({
         </div>
         <div className="field">
           <label htmlFor="inv-email">Email</label>
-          <input id="inv-email" type="email" name="email" required placeholder="correo@ejemplo.com" />
+          <input id="inv-email" type="email" name="email" required placeholder={lang === 'es' ? 'correo@ejemplo.com' : "email@example.com"} />
         </div>
         <div className="field">
           <label htmlFor="inv-tel">
@@ -122,7 +122,7 @@ export default function IrSubscribeForm({
 
   return (
     <form className="ir-subscribe" onSubmit={handleSubmit}>
-      <HoneypotFields />
+      <HoneypotFields lang={lang} />
       {errMsg && (
         <div style={{ fontSize: 13, color: '#FF8A80', padding: '8px 12px', background: 'rgba(179,59,46,0.15)', borderRadius: 'var(--r-md)' }}>
           {errMsg}

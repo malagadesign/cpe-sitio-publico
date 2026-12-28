@@ -31,15 +31,14 @@ export default function CookieBanner({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           <Link href="/legal/privacidad">Más información</Link>.
         </span>
         <span className="lang-en" aria-hidden={lang !== 'en'}>
-          We use first- and third-party cookies to improve your browsing experience and analyze site usage.
-          By continuing you accept their use.{' '}
-          <Link href="/legal/privacidad">Learn more</Link>.
+          This site uses first-party and third-party cookies to improve the browsing experience and analyze site usage. By continuing to browse, you accept their use.{' '}
+          <Link href="/legal/privacidad">More information</Link>.
         </span>
       </p>
       <div className="cookie-banner-actions">
         <button className="btn btn-secondary" onClick={reject} style={{ fontSize: 13, padding: '9px 20px' }}>
           <span className="lang-es" aria-hidden={lang !== 'es'}>Rechazar</span>
-          <span className="lang-en" aria-hidden={lang !== 'en'}>Reject</span>
+          <span className="lang-en" aria-hidden={lang !== 'en'}>Decline</span>
         </button>
         <button className="btn btn-primary" onClick={accept} style={{ fontSize: 13, padding: '9px 20px' }}>
           <span className="lang-es" aria-hidden={lang !== 'es'}>Aceptar</span>
